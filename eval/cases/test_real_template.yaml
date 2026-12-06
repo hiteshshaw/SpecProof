@@ -1,0 +1,743 @@
+split: test_real
+spec_file: data/test_real/uh_26_13_13_instantiated.pdf
+supplier_file: data/test_real/siemens_gm_sg.pdf
+total_requirements: 21
+total_conditions: 46
+merged_duplicates_count: 1
+skipped_paragraphs_count: 91
+conditions:
+- condition_id: C-0001
+  requirement_id: R-001
+  spec_section: PART 2 - PRODUCTS > 2.1 > A.
+  condition_text: Provide switchgear manufacturer's standard materials and components as indicated by published product information
+  requirement_text: 'A. General: Except as otherwise indicated, provide switchgear manufacturer''s standard materials and
+    components as indicated by his published product information, designed and constructed as recommended by the manufacturer,
+    and as required for a complete installation.'
+  spec_page: 2
+  source_span: provide switchgear manufacturer's standard materials and components as indicated by his published product information
+  mandatory: true
+  kind: deliverable
+  expected_status: complies
+  acceptable_statuses:
+  - complies
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0002
+  requirement_id: R-001
+  spec_section: PART 2 - PRODUCTS > 2.1 > A.
+  condition_text: Design and construct switchgear as recommended by the manufacturer
+  requirement_text: 'A. General: Except as otherwise indicated, provide switchgear manufacturer''s standard materials and
+    components as indicated by his published product information, designed and constructed as recommended by the manufacturer,
+    and as required for a complete installation.'
+  spec_page: 2
+  source_span: designed and constructed as recommended by the manufacturer
+  mandatory: true
+  kind: standard
+  expected_status: complies
+  acceptable_statuses:
+  - complies
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0003
+  requirement_id: R-001
+  spec_section: PART 2 - PRODUCTS > 2.1 > A.
+  condition_text: Provide switchgear as required for a complete installation
+  requirement_text: 'A. General: Except as otherwise indicated, provide switchgear manufacturer''s standard materials and
+    components as indicated by his published product information, designed and constructed as recommended by the manufacturer,
+    and as required for a complete installation.'
+  spec_page: 2
+  source_span: as required for a complete installation
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0004
+  requirement_id: R-002
+  spec_section: PART 2 - PRODUCTS > 2.2 > A.
+  condition_text: Provide indicating instruments as specified, scheduled, or as shown on the Drawings.
+  requirement_text: 'A. Indicating Instruments: Provide indicating instruments as specified, scheduled, or as shown on the
+    Drawings.'
+  spec_page: 2
+  source_span: Provide indicating instruments as specified, scheduled, or as shown on the Drawings.
+  mandatory: true
+  kind: deliverable
+  expected_status: complies
+  acceptable_statuses:
+  - complies
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0005
+  requirement_id: R-003
+  spec_section: PART 2 - PRODUCTS > 2.2 > 1.
+  condition_text: Provide electronic metering devices to meter the main bus as scheduled or shown on the Drawings
+  requirement_text: '1. Electronic Metering Device: Provide electronic metering devices to meter the main bus as scheduled
+    or shown on the Drawings. Device shall be a Square D Class 3020 PowerLogic Circuit monitor with digital output display
+    or equal by General Electric or Westinghouse. The unit shall be Underwriters'' Laboratory listed per UL508.'
+  spec_page: 2
+  source_span: Provide electronic metering devices to meter the main bus as scheduled or shown on the Drawings
+  mandatory: true
+  kind: deliverable
+  expected_status: complies
+  acceptable_statuses:
+  - complies
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0006
+  requirement_id: R-003
+  spec_section: PART 2 - PRODUCTS > 2.2 > 1.
+  condition_text: Device shall be a Square D Class 3020 PowerLogic Circuit monitor with digital output display or equal by
+    General Electric or Westinghouse
+  requirement_text: '1. Electronic Metering Device: Provide electronic metering devices to meter the main bus as scheduled
+    or shown on the Drawings. Device shall be a Square D Class 3020 PowerLogic Circuit monitor with digital output display
+    or equal by General Electric or Westinghouse. The unit shall be Underwriters'' Laboratory listed per UL508.'
+  spec_page: 2
+  source_span: Device shall be a Square D Class 3020 PowerLogic Circuit monitor with digital output display or equal by General
+    Electric or Westinghouse
+  mandatory: true
+  kind: deliverable
+  expected_status: needs_human_review
+  acceptable_statuses:
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0007
+  requirement_id: R-003
+  spec_section: PART 2 - PRODUCTS > 2.2 > 1.
+  condition_text: The unit shall be Underwriters' Laboratory listed per UL508
+  requirement_text: '1. Electronic Metering Device: Provide electronic metering devices to meter the main bus as scheduled
+    or shown on the Drawings. Device shall be a Square D Class 3020 PowerLogic Circuit monitor with digital output display
+    or equal by General Electric or Westinghouse. The unit shall be Underwriters'' Laboratory listed per UL508.'
+  spec_page: 2
+  source_span: The unit shall be Underwriters' Laboratory listed per UL508
+  mandatory: true
+  kind: standard
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0008
+  requirement_id: R-004
+  spec_section: PART 2 - PRODUCTS > 2.2 > a.
+  condition_text: The electronic metering device shall have a six digit LED readout
+  requirement_text: 'a. The electronic metering device shall have a six digit LED readout which will allow local display of
+    the following electrical parameters:'
+  spec_page: 2
+  source_span: The electronic metering device shall have a six digit LED readout
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0009
+  requirement_id: R-006
+  spec_section: PART 2 - PRODUCTS > 2.2 > c.
+  condition_text: Setup of the electronic metering device shall be accomplished from the front of the device
+  requirement_text: c. Setup of the electronic metering device shall be accomplished from the front of the device. It shall
+    not be necessary to open the front of the enclosure to reach rear-mounted dip-switches. Setup parameters shall include
+    CT ratio, PT ratio, system type (3 wire or 4 wire) and demand interval.
+  spec_page: 3
+  source_span: Setup of the electronic metering device shall be accomplished from the front of the device
+  mandatory: true
+  kind: boolean
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0010
+  requirement_id: R-006
+  spec_section: PART 2 - PRODUCTS > 2.2 > c.
+  condition_text: It shall not be necessary to open the front of the enclosure to reach rear-mounted dip-switches
+  requirement_text: c. Setup of the electronic metering device shall be accomplished from the front of the device. It shall
+    not be necessary to open the front of the enclosure to reach rear-mounted dip-switches. Setup parameters shall include
+    CT ratio, PT ratio, system type (3 wire or 4 wire) and demand interval.
+  spec_page: 3
+  source_span: It shall not be necessary to open the front of the enclosure to reach rear-mounted dip-switches
+  mandatory: true
+  kind: boolean
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0011
+  requirement_id: R-006
+  spec_section: PART 2 - PRODUCTS > 2.2 > c.
+  condition_text: Setup parameters shall include CT ratio
+  requirement_text: c. Setup of the electronic metering device shall be accomplished from the front of the device. It shall
+    not be necessary to open the front of the enclosure to reach rear-mounted dip-switches. Setup parameters shall include
+    CT ratio, PT ratio, system type (3 wire or 4 wire) and demand interval.
+  spec_page: 3
+  source_span: Setup parameters shall include CT ratio
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0012
+  requirement_id: R-006
+  spec_section: PART 2 - PRODUCTS > 2.2 > c.
+  condition_text: Setup parameters shall include PT ratio
+  requirement_text: c. Setup of the electronic metering device shall be accomplished from the front of the device. It shall
+    not be necessary to open the front of the enclosure to reach rear-mounted dip-switches. Setup parameters shall include
+    CT ratio, PT ratio, system type (3 wire or 4 wire) and demand interval.
+  spec_page: 3
+  source_span: Setup parameters shall include PT ratio
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0013
+  requirement_id: R-007
+  spec_section: PART 2 - PRODUCTS > 2.2 > d.
+  condition_text: All setup and reset functions shall be key switch or password protected to prevent unauthorized or accidental
+    change of value.
+  requirement_text: d. All setup and reset functions shall be key switch or password protected to prevent unauthorized or
+    accidental change of value.
+  spec_page: 3
+  source_span: All setup and reset functions shall be key switch or password protected to prevent unauthorized or accidental
+    change of value.
+  mandatory: true
+  kind: boolean
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0014
+  requirement_id: R-009
+  spec_section: PART 2 - PRODUCTS > 2.2 > f.
+  condition_text: External contact monitoring shall be provided for eight digital contact inputs
+  requirement_text: f. External contact monitoring shall be provided for eight digital contact inputs. Contacts shall be factory-wired
+    to monitor main and tie breaker position. The remaining contacts shall be spare for future use.
+  spec_page: 3
+  source_span: External contact monitoring shall be provided for eight digital contact inputs
+  mandatory: true
+  kind: numeric
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0015
+  requirement_id: R-009
+  spec_section: PART 2 - PRODUCTS > 2.2 > f.
+  condition_text: Contacts shall be factory-wired to monitor main and tie breaker position
+  requirement_text: f. External contact monitoring shall be provided for eight digital contact inputs. Contacts shall be factory-wired
+    to monitor main and tie breaker position. The remaining contacts shall be spare for future use.
+  spec_page: 3
+  source_span: Contacts shall be factory-wired to monitor main and tie breaker position
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0016
+  requirement_id: R-009
+  spec_section: PART 2 - PRODUCTS > 2.2 > f.
+  condition_text: The remaining contacts shall be spare for future use
+  requirement_text: f. External contact monitoring shall be provided for eight digital contact inputs. Contacts shall be factory-wired
+    to monitor main and tie breaker position. The remaining contacts shall be spare for future use.
+  spec_page: 3
+  source_span: The remaining contacts shall be spare for future use
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0017
+  requirement_id: R-010
+  spec_section: PART 2 - PRODUCTS > 2.2 > B.
+  condition_text: Provide distribution class lightning arrestors
+  requirement_text: 'B. Lightning Arrestors: Provide distribution class lightning arrestors mounted in the switchgear enclosure
+    and connected to the incoming service leads.'
+  spec_page: 4
+  source_span: Provide distribution class lightning arrestors
+  mandatory: true
+  kind: deliverable
+  expected_status: null
+  acceptable_statuses: []
+  label_source: null
+- condition_id: C-0018
+  requirement_id: R-010
+  spec_section: PART 2 - PRODUCTS > 2.2 > B.
+  condition_text: Lightning arrestors mounted in the switchgear enclosure
+  requirement_text: 'B. Lightning Arrestors: Provide distribution class lightning arrestors mounted in the switchgear enclosure
+    and connected to the incoming service leads.'
+  spec_page: 4
+  source_span: mounted in the switchgear enclosure
+  mandatory: true
+  kind: deliverable
+  expected_status: complies
+  acceptable_statuses:
+  - complies
+  label_source: assisted_human_verified
+- condition_id: C-0019
+  requirement_id: R-010
+  spec_section: PART 2 - PRODUCTS > 2.2 > B.
+  condition_text: Lightning arrestors connected to the incoming service leads
+  requirement_text: 'B. Lightning Arrestors: Provide distribution class lightning arrestors mounted in the switchgear enclosure
+    and connected to the incoming service leads.'
+  spec_page: 4
+  source_span: connected to the incoming service leads
+  mandatory: true
+  kind: deliverable
+  expected_status: null
+  acceptable_statuses: []
+  label_source: null
+- condition_id: C-0020
+  requirement_id: R-011
+  spec_section: PART 2 - PRODUCTS > 2.2 > C.
+  condition_text: Provide electrical interlock on circuit breakers as indicated
+  requirement_text: 'C. Interlocks: Provide electrical interlock on circuit breakers as indicated. Use auxiliary contacts
+    located on circuit breakers for interlock.'
+  spec_page: 4
+  source_span: Provide electrical interlock on circuit breakers as indicated
+  mandatory: true
+  kind: deliverable
+  expected_status: null
+  acceptable_statuses: []
+  label_source: null
+- condition_id: C-0021
+  requirement_id: R-011
+  spec_section: PART 2 - PRODUCTS > 2.2 > C.
+  condition_text: Use auxiliary contacts located on circuit breakers for interlock
+  requirement_text: 'C. Interlocks: Provide electrical interlock on circuit breakers as indicated. Use auxiliary contacts
+    located on circuit breakers for interlock.'
+  spec_page: 4
+  source_span: Use auxiliary contacts located on circuit breakers for interlock
+  mandatory: true
+  kind: deliverable
+  expected_status: null
+  acceptable_statuses: []
+  label_source: null
+- condition_id: C-0022
+  requirement_id: R-012
+  spec_section: PART 2 - PRODUCTS > 2.2 > D.
+  condition_text: 'The switchgear shall be wired with Type SIS #14 AWG, except where larger size wire is required.'
+  requirement_text: 'D. Control Wiring: The switchgear shall be wired with Type SIS #14 AWG, except where larger size wire
+    is required. The switchgear shall be provided with terminal blocks for outgoing control connections.'
+  spec_page: 4
+  source_span: 'The switchgear shall be wired with Type SIS #14 AWG, except where larger size wire is required.'
+  mandatory: true
+  kind: standard
+  expected_status: complies
+  acceptable_statuses:
+  - complies
+  label_source: assisted_human_verified
+- condition_id: C-0023
+  requirement_id: R-012
+  spec_section: PART 2 - PRODUCTS > 2.2 > D.
+  condition_text: The switchgear shall be provided with terminal blocks for outgoing control connections.
+  requirement_text: 'D. Control Wiring: The switchgear shall be wired with Type SIS #14 AWG, except where larger size wire
+    is required. The switchgear shall be provided with terminal blocks for outgoing control connections.'
+  spec_page: 4
+  source_span: The switchgear shall be provided with terminal blocks for outgoing control connections.
+  mandatory: true
+  kind: deliverable
+  expected_status: complies
+  acceptable_statuses:
+  - complies
+  label_source: assisted_human_verified
+- condition_id: C-0024
+  requirement_id: R-014
+  spec_section: PART 2 - PRODUCTS > 2.3 > A.
+  condition_text: The switchgear including overcurrent devices, relays, meters, controls, and interlocks shall be factory-tested
+    to certify proper operation.
+  requirement_text: 'A. General: The switchgear including overcurrent devices, relays, meters, controls, and interlocks shall
+    be factory-tested to certify proper operation.'
+  spec_page: 4
+  source_span: The switchgear including overcurrent devices, relays, meters, controls, and interlocks shall be factory-tested
+    to certify proper operation.
+  mandatory: true
+  kind: deliverable
+  expected_status: complies
+  acceptable_statuses:
+  - complies
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0025
+  requirement_id: R-016
+  spec_section: PART 3 - EXECUTION > 3.1 > E.
+  condition_text: Install switchgear on a reinforced concrete housekeeping pad
+  requirement_text: 'E. Concrete Pads: Install switchgear on a reinforced concrete housekeeping pad. The housekeeping pad
+    shall extend 3" beyond the housing of the switchgear unless shown otherwise. Furnish the exact position of any block outs,
+    dimensions, and location of the housekeeping pads in a timely manner so as to prevent delay of the concrete work. Pad
+    shall be configured for use of a portable breaker lifting device. Refer to Section 16100, "Basic Materials and Methods",
+    for additional requirements.'
+  spec_page: 5
+  source_span: Install switchgear on a reinforced concrete housekeeping pad
+  mandatory: true
+  kind: standard
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  - complies
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0026
+  requirement_id: R-016
+  spec_section: PART 3 - EXECUTION > 3.1 > E.
+  condition_text: The housekeeping pad shall extend 3" beyond the housing of the switchgear unless shown otherwise
+  requirement_text: 'E. Concrete Pads: Install switchgear on a reinforced concrete housekeeping pad. The housekeeping pad
+    shall extend 3" beyond the housing of the switchgear unless shown otherwise. Furnish the exact position of any block outs,
+    dimensions, and location of the housekeeping pads in a timely manner so as to prevent delay of the concrete work. Pad
+    shall be configured for use of a portable breaker lifting device. Refer to Section 16100, "Basic Materials and Methods",
+    for additional requirements.'
+  spec_page: 5
+  source_span: The housekeeping pad shall extend 3" beyond the housing of the switchgear unless shown otherwise
+  mandatory: true
+  kind: numeric
+  expected_status: complies
+  acceptable_statuses:
+  - complies
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0027
+  requirement_id: R-016
+  spec_section: PART 3 - EXECUTION > 3.1 > E.
+  condition_text: Furnish the exact position of any block outs, dimensions, and location of the housekeeping pads in a timely
+    manner so as to prevent delay of the concrete work
+  requirement_text: 'E. Concrete Pads: Install switchgear on a reinforced concrete housekeeping pad. The housekeeping pad
+    shall extend 3" beyond the housing of the switchgear unless shown otherwise. Furnish the exact position of any block outs,
+    dimensions, and location of the housekeeping pads in a timely manner so as to prevent delay of the concrete work. Pad
+    shall be configured for use of a portable breaker lifting device. Refer to Section 16100, "Basic Materials and Methods",
+    for additional requirements.'
+  spec_page: 5
+  source_span: Furnish the exact position of any block outs, dimensions, and location of the housekeeping pads in a timely
+    manner so as to prevent delay of the concrete work
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0028
+  requirement_id: R-016
+  spec_section: PART 3 - EXECUTION > 3.1 > E.
+  condition_text: Pad shall be configured for use of a portable breaker lifting device
+  requirement_text: 'E. Concrete Pads: Install switchgear on a reinforced concrete housekeeping pad. The housekeeping pad
+    shall extend 3" beyond the housing of the switchgear unless shown otherwise. Furnish the exact position of any block outs,
+    dimensions, and location of the housekeeping pads in a timely manner so as to prevent delay of the concrete work. Pad
+    shall be configured for use of a portable breaker lifting device. Refer to Section 16100, "Basic Materials and Methods",
+    for additional requirements.'
+  spec_page: 5
+  source_span: Pad shall be configured for use of a portable breaker lifting device
+  mandatory: true
+  kind: standard
+  expected_status: complies
+  acceptable_statuses:
+  - complies
+  - missing
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0029
+  requirement_id: R-018
+  spec_section: PART 3 - EXECUTION > 3.2 > B.
+  condition_text: Each switchgear line up bus shall have its insulation resistance tested after the installation is complete
+    except for line and load side connections.
+  requirement_text: 'B. Switchgear Insulation Resistance Test: Each switchgear line up bus shall have its insulation resistance
+    tested after the installation is complete except for line and load side connections. Tests shall be made using a Biddle
+    Megger Earth Tester or equivalent test instrument at a voltage of not less than 1000 volts dc. Resistance shall be measured
+    from phase to-phase and from phase to-ground.'
+  spec_page: 6
+  source_span: Each switchgear line up bus shall have its insulation resistance tested after the installation is complete
+    except for line and load side connections.
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0030
+  requirement_id: R-018
+  spec_section: PART 3 - EXECUTION > 3.2 > B.
+  condition_text: Tests shall be made using a Biddle Megger Earth Tester or equivalent test instrument at a voltage of not
+    less than 1000 volts dc.
+  requirement_text: 'B. Switchgear Insulation Resistance Test: Each switchgear line up bus shall have its insulation resistance
+    tested after the installation is complete except for line and load side connections. Tests shall be made using a Biddle
+    Megger Earth Tester or equivalent test instrument at a voltage of not less than 1000 volts dc. Resistance shall be measured
+    from phase to-phase and from phase to-ground.'
+  spec_page: 6
+  source_span: Tests shall be made using a Biddle Megger Earth Tester or equivalent test instrument at a voltage of not less
+    than 1000 volts dc.
+  mandatory: true
+  kind: numeric
+  expected_status: needs_human_review
+  acceptable_statuses:
+  - needs_human_review
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0031
+  requirement_id: R-018
+  spec_section: PART 3 - EXECUTION > 3.2 > B.
+  condition_text: Resistance shall be measured from phase to-phase and from phase to-ground.
+  requirement_text: 'B. Switchgear Insulation Resistance Test: Each switchgear line up bus shall have its insulation resistance
+    tested after the installation is complete except for line and load side connections. Tests shall be made using a Biddle
+    Megger Earth Tester or equivalent test instrument at a voltage of not less than 1000 volts dc. Resistance shall be measured
+    from phase to-phase and from phase to-ground.'
+  spec_page: 6
+  source_span: Resistance shall be measured from phase to-phase and from phase to-ground.
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0032
+  requirement_id: R-019
+  spec_section: PART 3 - EXECUTION > 3.2 > C.
+  condition_text: Overcurrent ground fault protection systems shall be field-tested with a test-set checking the calibration
+    of each relay and reset to the manufacturer's settings for both current and time by a representative of the manufacturer's
+    engineering service department.
+  requirement_text: 'C. Overcurrent and Ground Fault Protection System Test: Following completion of the construction work
+    and prior to final acceptance testing, the overcurrent ground fault protection systems shall be field-tested with a test-set
+    checking the calibration of each relay and reset to the manufacturer''s settings for both current and time by a representative
+    of the manufacturer''s engineering service department. Manufacture shall furnish a time current coordination study. Submit
+    the results on a 11" x 17" log-log paper showing coordination with down stream devices. Contractor shall submit two copies
+    to the power company for their use. Contractor shall notify the Engineer one week in advance of the test so that the Engineer
+    may be present. Coordinate final overcurrent and time setting with the Power Company.'
+  spec_page: 6
+  source_span: the overcurrent ground fault protection systems shall be field-tested with a test-set checking the calibration
+    of each relay and reset to the manufacturer's settings for both current and time by a representative of the manufacturer's
+    engineering service department
+  mandatory: true
+  kind: standard
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0033
+  requirement_id: R-019
+  spec_section: PART 3 - EXECUTION > 3.2 > C.
+  condition_text: Manufacturer shall furnish a time current coordination study.
+  requirement_text: 'C. Overcurrent and Ground Fault Protection System Test: Following completion of the construction work
+    and prior to final acceptance testing, the overcurrent ground fault protection systems shall be field-tested with a test-set
+    checking the calibration of each relay and reset to the manufacturer''s settings for both current and time by a representative
+    of the manufacturer''s engineering service department. Manufacture shall furnish a time current coordination study. Submit
+    the results on a 11" x 17" log-log paper showing coordination with down stream devices. Contractor shall submit two copies
+    to the power company for their use. Contractor shall notify the Engineer one week in advance of the test so that the Engineer
+    may be present. Coordinate final overcurrent and time setting with the Power Company.'
+  spec_page: 6
+  source_span: Manufacture shall furnish a time current coordination study
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0034
+  requirement_id: R-019
+  spec_section: PART 3 - EXECUTION > 3.2 > C.
+  condition_text: Submit the results on a 11" x 17" log-log paper showing coordination with down stream devices.
+  requirement_text: 'C. Overcurrent and Ground Fault Protection System Test: Following completion of the construction work
+    and prior to final acceptance testing, the overcurrent ground fault protection systems shall be field-tested with a test-set
+    checking the calibration of each relay and reset to the manufacturer''s settings for both current and time by a representative
+    of the manufacturer''s engineering service department. Manufacture shall furnish a time current coordination study. Submit
+    the results on a 11" x 17" log-log paper showing coordination with down stream devices. Contractor shall submit two copies
+    to the power company for their use. Contractor shall notify the Engineer one week in advance of the test so that the Engineer
+    may be present. Coordinate final overcurrent and time setting with the Power Company.'
+  spec_page: 6
+  source_span: Submit the results on a 11" x 17" log-log paper showing coordination with down stream devices
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0035
+  requirement_id: R-019
+  spec_section: PART 3 - EXECUTION > 3.2 > C.
+  condition_text: Contractor shall submit two copies to the power company for their use.
+  requirement_text: 'C. Overcurrent and Ground Fault Protection System Test: Following completion of the construction work
+    and prior to final acceptance testing, the overcurrent ground fault protection systems shall be field-tested with a test-set
+    checking the calibration of each relay and reset to the manufacturer''s settings for both current and time by a representative
+    of the manufacturer''s engineering service department. Manufacture shall furnish a time current coordination study. Submit
+    the results on a 11" x 17" log-log paper showing coordination with down stream devices. Contractor shall submit two copies
+    to the power company for their use. Contractor shall notify the Engineer one week in advance of the test so that the Engineer
+    may be present. Coordinate final overcurrent and time setting with the Power Company.'
+  spec_page: 6
+  source_span: Contractor shall submit two copies to the power company for their use
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0036
+  requirement_id: R-019
+  spec_section: PART 3 - EXECUTION > 3.2 > C.
+  condition_text: Contractor shall notify the Engineer one week in advance of the test so that the Engineer may be present.
+  requirement_text: 'C. Overcurrent and Ground Fault Protection System Test: Following completion of the construction work
+    and prior to final acceptance testing, the overcurrent ground fault protection systems shall be field-tested with a test-set
+    checking the calibration of each relay and reset to the manufacturer''s settings for both current and time by a representative
+    of the manufacturer''s engineering service department. Manufacture shall furnish a time current coordination study. Submit
+    the results on a 11" x 17" log-log paper showing coordination with down stream devices. Contractor shall submit two copies
+    to the power company for their use. Contractor shall notify the Engineer one week in advance of the test so that the Engineer
+    may be present. Coordinate final overcurrent and time setting with the Power Company.'
+  spec_page: 6
+  source_span: Contractor shall notify the Engineer one week in advance of the test so that the Engineer may be present
+  mandatory: true
+  kind: schedule
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0037
+  requirement_id: R-019
+  spec_section: PART 3 - EXECUTION > 3.2 > C.
+  condition_text: Coordinate final overcurrent and time setting with the Power Company.
+  requirement_text: 'C. Overcurrent and Ground Fault Protection System Test: Following completion of the construction work
+    and prior to final acceptance testing, the overcurrent ground fault protection systems shall be field-tested with a test-set
+    checking the calibration of each relay and reset to the manufacturer''s settings for both current and time by a representative
+    of the manufacturer''s engineering service department. Manufacture shall furnish a time current coordination study. Submit
+    the results on a 11" x 17" log-log paper showing coordination with down stream devices. Contractor shall submit two copies
+    to the power company for their use. Contractor shall notify the Engineer one week in advance of the test so that the Engineer
+    may be present. Coordinate final overcurrent and time setting with the Power Company.'
+  spec_page: 6
+  source_span: Coordinate final overcurrent and time setting with the Power Company
+  mandatory: true
+  kind: standard
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0038
+  requirement_id: R-020
+  spec_section: PART 3 - EXECUTION > 3.2 > D.
+  condition_text: Contractor shall furnish all instruments and personnel required for tests
+  requirement_text: 'D. Submittals: Contractor shall furnish all instruments and personnel required for tests. Submit four
+    copies of certified test results to Engineer for review. Test reports shall include switchboard tested, date and time
+    of test, relative humidity, temperature, and weather conditions.'
+  spec_page: 6
+  source_span: Contractor shall furnish all instruments and personnel required for tests
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0039
+  requirement_id: R-020
+  spec_section: PART 3 - EXECUTION > 3.2 > D.
+  condition_text: Submit four copies of certified test results to Engineer for review
+  requirement_text: 'D. Submittals: Contractor shall furnish all instruments and personnel required for tests. Submit four
+    copies of certified test results to Engineer for review. Test reports shall include switchboard tested, date and time
+    of test, relative humidity, temperature, and weather conditions.'
+  spec_page: 6
+  source_span: Submit four copies of certified test results to Engineer for review
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0040
+  requirement_id: R-020
+  spec_section: PART 3 - EXECUTION > 3.2 > D.
+  condition_text: Test reports shall include switchboard tested
+  requirement_text: 'D. Submittals: Contractor shall furnish all instruments and personnel required for tests. Submit four
+    copies of certified test results to Engineer for review. Test reports shall include switchboard tested, date and time
+    of test, relative humidity, temperature, and weather conditions.'
+  spec_page: 6
+  source_span: Test reports shall include switchboard tested
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0041
+  requirement_id: R-021
+  spec_section: PART 3 - EXECUTION > 3.2 > E.
+  condition_text: Perform thermographic testing per Section 16020, "Electrical Testing"
+  requirement_text: 'E. Thermographic Testing: Refer to Section 16020, "Electrical Testing", for thermographic testing.'
+  spec_page: 6
+  source_span: 'Thermographic Testing: Refer to Section 16020, "Electrical Testing", for thermographic testing.'
+  mandatory: false
+  kind: standard
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0042
+  requirement_id: R-022
+  spec_section: PART 1 - GENERAL > 1.2 > A.
+  condition_text: Provide 5/15 kV switchgear work as shown, scheduled, indicated, and as specified
+  requirement_text: 'A. Work Included: Provide 5/15 kV switchgear work as shown, scheduled, indicated, and as specified.'
+  spec_page: 1
+  source_span: Provide 5/15 kV switchgear work as shown, scheduled, indicated, and as specified
+  mandatory: true
+  kind: deliverable
+  expected_status: complies
+  acceptable_statuses:
+  - complies
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0043
+  requirement_id: R-024
+  spec_section: PART 1 - GENERAL > 1.4 > A.
+  condition_text: Provide products complying with these specifications and produced by one of the listed manufacturers
+  requirement_text: 'A. Manufacturers: Provide products complying with these specifications and produced by one of the following:'
+  spec_page: 1
+  source_span: Provide products complying with these specifications and produced by one of the following
+  mandatory: true
+  kind: deliverable
+  expected_status: null
+  acceptable_statuses: []
+  label_source: null
+- condition_id: C-0044
+  requirement_id: R-025
+  spec_section: PART 1 - GENERAL > 1.4 > C.
+  condition_text: Short circuit analysis and coordination study specified in Section 26 05 73 shall be completed and submitted
+    with switchboard submittal
+  requirement_text: 'C. Interrupting Ratings: Short circuit analysis and coordination study specified in Section 26 05 73
+    "Short Circuit Analysis/Coordination Study" shall be completed and submitted with switchboard submittal to confirm interrupting
+    rating of submitted equipment is adequate for the point of application in the electrical distribution.'
+  spec_page: 1
+  source_span: Short circuit analysis and coordination study specified in Section 26 05 73 "Short Circuit Analysis/Coordination
+    Study" shall be completed and submitted with switchboard submittal
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified
+- condition_id: C-0045
+  requirement_id: R-027
+  spec_section: PART 1 - GENERAL > 1.5 > 4.
+  condition_text: Furnish manufacturer's certification of rating of the basic breaker, switch and fusing components and the
+    integrated metal-enclosed interrupter switchgear assembly upon request
+  requirement_text: 4. Furnish, upon request, manufacturer's certification of rating of the basic breaker, switch and fusing
+    components and the integrated metal-enclosed interrupter switchgear assembly.
+  spec_page: 2
+  source_span: Furnish, upon request, manufacturer's certification of rating of the basic breaker, switch and fusing components
+    and the integrated metal-enclosed interrupter switchgear assembly.
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  - complies
+  - needs_human_review
+  label_source: assisted_human_verified
+- condition_id: C-0047
+  requirement_id: R-029
+  spec_section: PART 1 - GENERAL > 1.6 > B.
+  condition_text: Maintain factory-wrapping or provide an additional heavy canvas or plastic cover
+  requirement_text: B. Maintain factory-wrapping or provide an additional heavy canvas or plastic cover.
+  spec_page: 2
+  source_span: Maintain factory-wrapping or provide an additional heavy canvas or plastic cover
+  mandatory: true
+  kind: deliverable
+  expected_status: missing
+  acceptable_statuses:
+  - missing
+  label_source: assisted_human_verified

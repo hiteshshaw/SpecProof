@@ -1,0 +1,868 @@
+{
+  "split": "test_real",
+  "mock_offline_smoke": false,
+  "pinned_provider": "nvidia",
+  "failover_enabled": false,
+  "provider_error_count": 0,
+  "compliance": {
+    "SpecProof": {
+      "count": 41,
+      "exact_correct": 16,
+      "exact_correct_rate": 0.3902,
+      "acceptable_abstain": 10,
+      "acceptable_abstain_rate": 0.2439,
+      "unsafe_wrong": 2,
+      "unsafe_wrong_rate": 0.0488,
+      "unsafe_wrong_examples": [
+        {
+          "id": "C-0018",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.8325
+        },
+        {
+          "id": "C-0026",
+          "expected": "complies",
+          "predicted": "deviates",
+          "confidence": 0.99
+        }
+      ],
+      "abstain_count": 24,
+      "abstain_rate": 0.5854,
+      "answered_exact_accuracy": 0.8235,
+      "macro_f1": 0.3416,
+      "per_class": {
+        "complies": {
+          "precision": 0.6667,
+          "recall": 0.1818,
+          "f1": 0.2857,
+          "support": 11
+        },
+        "deviates": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "missing": {
+          "precision": 0.9231,
+          "recall": 0.4286,
+          "f1": 0.5854,
+          "support": 28
+        },
+        "needs_human_review": {
+          "precision": 0.0833,
+          "recall": 1.0,
+          "f1": 0.1538,
+          "support": 2
+        }
+      },
+      "confusion_matrix": {
+        "complies": {
+          "complies": 2,
+          "deviates": 1,
+          "missing": 1,
+          "needs_human_review": 7
+        },
+        "deviates": {
+          "complies": 0,
+          "deviates": 0,
+          "missing": 0,
+          "needs_human_review": 0
+        },
+        "missing": {
+          "complies": 1,
+          "deviates": 0,
+          "missing": 12,
+          "needs_human_review": 15
+        },
+        "needs_human_review": {
+          "complies": 0,
+          "deviates": 0,
+          "missing": 0,
+          "needs_human_review": 2
+        }
+      },
+      "citation_validity_rate": 1.0,
+      "citation_page_correctness": 1.0,
+      "hallucinated_evidence_rate": 0.0,
+      "brier_score": 0.4677,
+      "ece": 0.5238,
+      "risk_coverage_curve": [
+        {
+          "threshold": 0.3,
+          "coverage": 1.0,
+          "accuracy": 0.3902,
+          "risk": 0.6098
+        },
+        {
+          "threshold": 0.35,
+          "coverage": 1.0,
+          "accuracy": 0.3902,
+          "risk": 0.6098
+        },
+        {
+          "threshold": 0.4,
+          "coverage": 1.0,
+          "accuracy": 0.3902,
+          "risk": 0.6098
+        },
+        {
+          "threshold": 0.45,
+          "coverage": 1.0,
+          "accuracy": 0.3902,
+          "risk": 0.6098
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "accuracy": 0.3902,
+          "risk": 0.6098
+        },
+        {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "accuracy": 0.3902,
+          "risk": 0.6098
+        },
+        {
+          "threshold": 0.6,
+          "coverage": 1.0,
+          "accuracy": 0.3902,
+          "risk": 0.6098
+        },
+        {
+          "threshold": 0.65,
+          "coverage": 1.0,
+          "accuracy": 0.3902,
+          "risk": 0.6098
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 1.0,
+          "accuracy": 0.3902,
+          "risk": 0.6098
+        },
+        {
+          "threshold": 0.75,
+          "coverage": 1.0,
+          "accuracy": 0.3902,
+          "risk": 0.6098
+        },
+        {
+          "threshold": 0.8,
+          "coverage": 0.8537,
+          "accuracy": 0.2857,
+          "risk": 0.7143
+        },
+        {
+          "threshold": 0.85,
+          "coverage": 0.6341,
+          "accuracy": 0.2308,
+          "risk": 0.7692
+        },
+        {
+          "threshold": 0.9,
+          "coverage": 0.1707,
+          "accuracy": 0.2857,
+          "risk": 0.7143
+        },
+        {
+          "threshold": 0.95,
+          "coverage": 0.0244,
+          "accuracy": 0.0,
+          "risk": 1.0
+        }
+      ],
+      "post_hoc_excluded_count": 0
+    },
+    "Majority-Class": {
+      "count": 41,
+      "exact_correct": 28,
+      "exact_correct_rate": 0.6829,
+      "acceptable_abstain": 0,
+      "acceptable_abstain_rate": 0.0,
+      "unsafe_wrong": 11,
+      "unsafe_wrong_rate": 0.2683,
+      "unsafe_wrong_examples": [
+        {
+          "id": "C-0001",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 1.0
+        },
+        {
+          "id": "C-0002",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 1.0
+        },
+        {
+          "id": "C-0004",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 1.0
+        },
+        {
+          "id": "C-0005",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 1.0
+        },
+        {
+          "id": "C-0006",
+          "expected": "needs_human_review",
+          "predicted": "missing",
+          "confidence": 1.0
+        },
+        {
+          "id": "C-0018",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 1.0
+        },
+        {
+          "id": "C-0022",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 1.0
+        },
+        {
+          "id": "C-0023",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 1.0
+        },
+        {
+          "id": "C-0024",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 1.0
+        },
+        {
+          "id": "C-0026",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 1.0
+        },
+        {
+          "id": "C-0042",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 1.0
+        }
+      ],
+      "abstain_count": 0,
+      "abstain_rate": 0.0,
+      "answered_exact_accuracy": 0.6829,
+      "macro_f1": 0.2705,
+      "per_class": {
+        "complies": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11
+        },
+        "deviates": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "missing": {
+          "precision": 0.6829,
+          "recall": 1.0,
+          "f1": 0.8116,
+          "support": 28
+        },
+        "needs_human_review": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        }
+      },
+      "confusion_matrix": {
+        "complies": {
+          "complies": 0,
+          "deviates": 0,
+          "missing": 11,
+          "needs_human_review": 0
+        },
+        "deviates": {
+          "complies": 0,
+          "deviates": 0,
+          "missing": 0,
+          "needs_human_review": 0
+        },
+        "missing": {
+          "complies": 0,
+          "deviates": 0,
+          "missing": 28,
+          "needs_human_review": 0
+        },
+        "needs_human_review": {
+          "complies": 0,
+          "deviates": 0,
+          "missing": 2,
+          "needs_human_review": 0
+        }
+      },
+      "citation_validity_rate": 1.0,
+      "citation_page_correctness": 1.0,
+      "hallucinated_evidence_rate": 0.0,
+      "brier_score": 0.3171,
+      "ece": 0.3171,
+      "risk_coverage_curve": [
+        {
+          "threshold": 0.3,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.35,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.4,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.45,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.6,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.65,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.75,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.8,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.85,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.9,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        },
+        {
+          "threshold": 0.95,
+          "coverage": 1.0,
+          "accuracy": 0.6829,
+          "risk": 0.3171
+        }
+      ],
+      "post_hoc_excluded_count": 0
+    },
+    "Plain-LLM": {
+      "count": 41,
+      "exact_correct": 30,
+      "exact_correct_rate": 0.7317,
+      "acceptable_abstain": 0,
+      "acceptable_abstain_rate": 0.0,
+      "unsafe_wrong": 8,
+      "unsafe_wrong_rate": 0.1951,
+      "unsafe_wrong_examples": [
+        {
+          "id": "C-0004",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0005",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0006",
+          "expected": "needs_human_review",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0022",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0023",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0024",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0026",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0042",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        }
+      ],
+      "abstain_count": 0,
+      "abstain_rate": 0.0,
+      "answered_exact_accuracy": 0.7317,
+      "macro_f1": 0.4103,
+      "per_class": {
+        "complies": {
+          "precision": 0.75,
+          "recall": 0.2727,
+          "f1": 0.4,
+          "support": 11
+        },
+        "deviates": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "missing": {
+          "precision": 0.7297,
+          "recall": 0.9643,
+          "f1": 0.8308,
+          "support": 28
+        },
+        "needs_human_review": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        }
+      },
+      "confusion_matrix": {
+        "complies": {
+          "complies": 3,
+          "deviates": 0,
+          "missing": 8,
+          "needs_human_review": 0
+        },
+        "deviates": {
+          "complies": 0,
+          "deviates": 0,
+          "missing": 0,
+          "needs_human_review": 0
+        },
+        "missing": {
+          "complies": 1,
+          "deviates": 0,
+          "missing": 27,
+          "needs_human_review": 0
+        },
+        "needs_human_review": {
+          "complies": 0,
+          "deviates": 0,
+          "missing": 2,
+          "needs_human_review": 0
+        }
+      },
+      "citation_validity_rate": 1.0,
+      "citation_page_correctness": 1.0,
+      "hallucinated_evidence_rate": 0.0,
+      "brier_score": 0.2437,
+      "ece": 0.2227,
+      "risk_coverage_curve": [
+        {
+          "threshold": 0.3,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.35,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.4,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.45,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.6,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.65,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.75,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.8,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.85,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.9,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        },
+        {
+          "threshold": 0.95,
+          "coverage": 1.0,
+          "accuracy": 0.7317,
+          "risk": 0.2683
+        }
+      ],
+      "post_hoc_excluded_count": 0
+    },
+    "Naive-RAG": {
+      "count": 41,
+      "exact_correct": 27,
+      "exact_correct_rate": 0.6585,
+      "acceptable_abstain": 1,
+      "acceptable_abstain_rate": 0.0244,
+      "unsafe_wrong": 9,
+      "unsafe_wrong_rate": 0.2195,
+      "unsafe_wrong_examples": [
+        {
+          "id": "C-0001",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0002",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0005",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0006",
+          "expected": "needs_human_review",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0016",
+          "expected": "missing",
+          "predicted": "complies",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0018",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0024",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        },
+        {
+          "id": "C-0026",
+          "expected": "complies",
+          "predicted": "deviates",
+          "confidence": 0.85
+        },
+        {
+          "id": "C-0042",
+          "expected": "complies",
+          "predicted": "missing",
+          "confidence": 0.95
+        }
+      ],
+      "abstain_count": 1,
+      "abstain_rate": 0.0244,
+      "answered_exact_accuracy": 0.675,
+      "macro_f1": 0.3522,
+      "per_class": {
+        "complies": {
+          "precision": 0.4,
+          "recall": 0.1818,
+          "f1": 0.25,
+          "support": 11
+        },
+        "deviates": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "missing": {
+          "precision": 0.7353,
+          "recall": 0.8929,
+          "f1": 0.8065,
+          "support": 28
+        },
+        "needs_human_review": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        }
+      },
+      "confusion_matrix": {
+        "complies": {
+          "complies": 2,
+          "deviates": 1,
+          "missing": 7,
+          "needs_human_review": 1
+        },
+        "deviates": {
+          "complies": 0,
+          "deviates": 0,
+          "missing": 0,
+          "needs_human_review": 0
+        },
+        "missing": {
+          "complies": 3,
+          "deviates": 0,
+          "missing": 25,
+          "needs_human_review": 0
+        },
+        "needs_human_review": {
+          "complies": 0,
+          "deviates": 0,
+          "missing": 2,
+          "needs_human_review": 0
+        }
+      },
+      "citation_validity_rate": 1.0,
+      "citation_page_correctness": 1.0,
+      "hallucinated_evidence_rate": 0.0,
+      "brier_score": 0.2989,
+      "ece": 0.2854,
+      "risk_coverage_curve": [
+        {
+          "threshold": 0.3,
+          "coverage": 1.0,
+          "accuracy": 0.6585,
+          "risk": 0.3415
+        },
+        {
+          "threshold": 0.35,
+          "coverage": 1.0,
+          "accuracy": 0.6585,
+          "risk": 0.3415
+        },
+        {
+          "threshold": 0.4,
+          "coverage": 1.0,
+          "accuracy": 0.6585,
+          "risk": 0.3415
+        },
+        {
+          "threshold": 0.45,
+          "coverage": 1.0,
+          "accuracy": 0.6585,
+          "risk": 0.3415
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "accuracy": 0.6585,
+          "risk": 0.3415
+        },
+        {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "accuracy": 0.6585,
+          "risk": 0.3415
+        },
+        {
+          "threshold": 0.6,
+          "coverage": 1.0,
+          "accuracy": 0.6585,
+          "risk": 0.3415
+        },
+        {
+          "threshold": 0.65,
+          "coverage": 1.0,
+          "accuracy": 0.6585,
+          "risk": 0.3415
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 1.0,
+          "accuracy": 0.6585,
+          "risk": 0.3415
+        },
+        {
+          "threshold": 0.75,
+          "coverage": 1.0,
+          "accuracy": 0.6585,
+          "risk": 0.3415
+        },
+        {
+          "threshold": 0.8,
+          "coverage": 1.0,
+          "accuracy": 0.6585,
+          "risk": 0.3415
+        },
+        {
+          "threshold": 0.85,
+          "coverage": 1.0,
+          "accuracy": 0.6585,
+          "risk": 0.3415
+        },
+        {
+          "threshold": 0.9,
+          "coverage": 0.9512,
+          "accuracy": 0.6923,
+          "risk": 0.3077
+        },
+        {
+          "threshold": 0.95,
+          "coverage": 0.9024,
+          "accuracy": 0.7297,
+          "risk": 0.2703
+        }
+      ],
+      "post_hoc_excluded_count": 0
+    }
+  },
+  "leveling": {
+    "count": 0
+  },
+  "operational": {
+    "wall_seconds": 1064.619,
+    "llm_calls": 196,
+    "http_429_count": 0,
+    "tokens_in": 363225,
+    "tokens_out": 21367,
+    "total_tokens": 384592,
+    "actual_cost_usd": 0.0,
+    "paid_equivalent_estimate_usd": 0.256396,
+    "per_provider": {
+      "nvidia": {
+        "calls": 196,
+        "failures": 0,
+        "http_429": 0,
+        "tokens_in": 363225,
+        "tokens_out": 21367,
+        "total_tokens": 384592,
+        "seconds": 1028.383,
+        "models": [
+          "nvidia/nemotron-3-ultra-550b-a55b"
+        ]
+      }
+    },
+    "pricing_note": "Estimated using config/pricing.yaml reference rates; actual free-tier cost = $0."
+  },
+  "models": {
+    "providers_used": {
+      "nvidia": 196
+    },
+    "models_used": {
+      "nvidia/nemotron-3-ultra-550b-a55b": 196
+    },
+    "primary_provider": "nvidia",
+    "primary_model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "charts": {
+    "accuracy_bar": "D:\\Track3\\eval\\results\\test_real_accuracy_bar.png",
+    "risk_coverage": "D:\\Track3\\eval\\results\\test_real_risk_coverage.png",
+    "confusion_matrix": "D:\\Track3\\eval\\results\\test_real_confusion_matrix.png"
+  }
+}

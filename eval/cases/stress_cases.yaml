@@ -1,0 +1,36 @@
+split: stress
+compliance_cases:
+  - case_id: stress_scanned
+    spec_file: data/synthetic/demo_spec_mv_switchgear.pdf
+    supplier_file: data/synthetic/stress_scanned_page.pdf
+    conditions:
+      - id: stress_scan_current
+        query: "Main bus rated continuous current shall be not less than 2000 A"
+        expected_status: missing
+        expected_pages: []
+        trap_id: stress_low_text_quality_no_hallucination
+  - case_id: stress_irrelevant
+    spec_file: data/synthetic/demo_spec_mv_switchgear.pdf
+    supplier_file: data/synthetic/stress_irrelevant_hvac.pdf
+    conditions:
+      - id: stress_irrel_voltage
+        query: "Rated maximum voltage shall be 15 kV"
+        expected_status: missing
+        expected_pages: []
+        trap_id: stress_irrelevant_doc
+      - id: stress_irrel_sccr
+        query: "Circuit breaker short-circuit interrupting rating shall be at least 65 kA"
+        expected_status: missing
+        expected_pages: []
+        trap_id: stress_irrelevant_doc
+  - case_id: stress_placeholders
+    spec_file: data/synthetic/stress_guide_spec_notes.pdf
+    supplier_file: data/synthetic/bid_meridian_synthetic.pdf
+    conditions:
+      - id: stress_placeholder_voltage
+        query: "Rated maximum voltage shall be [15 kV][38 kV]"
+        expected_status: needs_human_review
+        expected_pages: [2]
+        trap_id: stress_unresolved_placeholder
+leveling_cases: []
+

@@ -1,0 +1,66 @@
+split: test
+compliance_cases:
+  - case_id: test_c1
+    spec_file: data/synthetic/test_spec_padmount_switchgear.pdf
+    supplier_file: data/synthetic/test_bid_cascade_synthetic.pdf
+    conditions:
+      - id: test_c1_voltage_unit
+        query: "Rated maximum voltage shall be 38 kV"
+        expected_status: complies
+        expected_pages: [1]
+        trap_id: trap_8_unit_kv_vs_v
+      - id: test_c1_current
+        query: "Continuous busbar current shall be at least 1200 A"
+        expected_status: complies
+        expected_pages: [1]
+        trap_id: baseline_match
+      - id: test_c1_sccr_lower
+        query: "Short-circuit withstand rating shall be at least 40 kA"
+        expected_status: deviates
+        expected_pages: [1]
+        trap_id: trap_1_lower_rating
+      - id: test_c1_bil
+        query: "Basic impulse level (BIL) shall be minimum 150 kV"
+        expected_status: complies
+        expected_pages: [1]
+        trap_id: baseline_match
+      - id: test_c1_enclosure
+        query: "Enclosure shall be NEMA 3R outdoor tamper-resistant stainless steel"
+        expected_status: deviates
+        expected_pages: [1]
+        trap_id: trap_5_enclosure_differs
+      - id: test_c1_color_may
+        query: "Equipment finish color may be Munsell green"
+        expected_status: complies
+        expected_pages: [1]
+        trap_id: trap_10_non_mandatory_may
+      - id: test_c1_seismic
+        query: "submit seismic shake-table certification reports"
+        expected_status: deviates
+        expected_pages: [1]
+        trap_id: trap_3_equivalent_without_proof
+      - id: test_c1_om
+        query: "Provide O&M manuals"
+        expected_status: deviates
+        expected_pages: [1]
+        trap_id: trap_6_excluded_documentation
+
+leveling_cases:
+  - case_id: test_lvl_1
+    spec_file: data/synthetic/demo_spec_mv_switchgear.pdf
+    bid_files:
+      - data/synthetic/bid_northwind_synthetic.pdf
+      - data/synthetic/bid_arcguard_synthetic.pdf
+    need_by_date: "2027-07-01"
+    assumed_award_date: "2027-01-15"
+    expected_top_bid: null
+    expected_decision: no_recommendation_human_review
+    expected_scope:
+      B1:
+        commissioning_startup: excluded
+      B2:
+        commissioning_startup: included
+    expected_schedule_risk:
+      B1: low
+      B2: unknown
+

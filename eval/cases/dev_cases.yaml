@@ -1,0 +1,204 @@
+split: dev
+compliance_cases:
+  - case_id: dev_c1
+    spec_file: data/synthetic/demo_spec_mv_switchgear.pdf
+    supplier_file: data/synthetic/bid_northwind_synthetic.pdf
+    conditions:
+      - id: dev_c1_voltage
+        query: "Rated maximum voltage shall be 15 kV"
+        expected_status: complies
+        acceptable_statuses: []
+        expected_pages: [2]
+        trap_id: baseline_match
+        label_source: pre_run
+      - id: dev_c1_current
+        query: "Main bus rated continuous current shall be not less than 2000 A"
+        expected_status: complies
+        acceptable_statuses: []
+        expected_pages: [2]
+        trap_id: baseline_match
+        label_source: pre_run
+      - id: dev_c1_sccr
+        query: "Circuit breaker short-circuit interrupting rating shall be at least 65 kA"
+        expected_status: deviates
+        acceptable_statuses: []
+        expected_pages: [2]
+        trap_id: trap_1_and_8_unit_mismatch_lower_rating
+        label_source: pre_run
+      - id: dev_c1_commissioning
+        query: "Manufacturer shall provide on-site startup and commissioning support for 3 days"
+        expected_status: deviates
+        acceptable_statuses: []
+        expected_pages: [2]
+        trap_id: trap_11_explicit_exclusion
+        label_source: pre_run
+      # Post-hoc atomic labels added after observing first full Northwind run (excluded from headline metrics):
+      - id: dev_c1_bil
+        query: "Basic impulse level (BIL) shall be minimum 95 kV"
+        expected_status: complies
+        acceptable_statuses: []
+        expected_pages: [2]
+        trap_id: baseline_match
+        label_source: post_hoc
+      - id: dev_c1_enclosure
+        query: "Enclosure shall be NEMA 1 indoor metal-clad construction"
+        expected_status: complies
+        acceptable_statuses: []
+        expected_pages: [2]
+        trap_id: baseline_match
+        label_source: post_hoc
+      - id: dev_c1_finish_should
+        query: "Exterior finish paint should be ANSI 61 light gray"
+        expected_status: complies
+        acceptable_statuses: []
+        expected_pages: [2]
+        trap_id: trap_10_non_mandatory_should
+        label_source: post_hoc
+      - id: dev_c1_relays
+        query: "Provide microprocessor-based protective relays with Modbus TCP Ethernet communications"
+        expected_status: complies
+        acceptable_statuses: []
+        expected_pages: [2]
+        trap_id: baseline_match
+        label_source: post_hoc
+      - id: dev_c1_metering_device
+        query: "Provide CT/PT digital power metering"
+        expected_status: complies
+        acceptable_statuses: []
+        expected_pages: [2]
+        trap_id: baseline_match
+        label_source: post_hoc
+      - id: dev_c1_metering_revenue_grade
+        query: "CT/PT metering shall be revenue-grade"
+        expected_status: missing
+        acceptable_statuses: ["needs_human_review"]
+        expected_pages: []
+        trap_id: partial_qualifier_omitted
+        label_source: post_hoc
+      - id: dev_c1_metering_main_incoming
+        query: "CT/PT metering located on the main incoming section"
+        expected_status: missing
+        acceptable_statuses: ["needs_human_review"]
+        expected_pages: []
+        trap_id: partial_qualifier_omitted
+        label_source: post_hoc
+      - id: dev_c1_om_manuals
+        query: "Provide O&M manuals"
+        expected_status: complies
+        acceptable_statuses: []
+        expected_pages: [2]
+        trap_id: baseline_match
+        label_source: post_hoc
+      - id: dev_c1_racking_handle
+        query: "Provide one spare circuit breaker racking handle"
+        expected_status: deviates
+        acceptable_statuses: ["needs_human_review"]
+        expected_pages: [2]
+        trap_id: trap_11_explicit_exclusion
+        label_source: post_hoc
+      - id: dev_c1_spare_fuses
+        query: "Provide set of fuses"
+        expected_status: deviates
+        acceptable_statuses: ["needs_human_review"]
+        expected_pages: [2]
+        trap_id: trap_11_explicit_exclusion
+        label_source: post_hoc
+      - id: dev_c1_shop_drawings
+        query: "Submit certified shop drawings"
+        expected_status: complies
+        acceptable_statuses: ["needs_human_review"]
+        expected_pages: [2]
+        trap_id: baseline_match
+        label_source: post_hoc
+      - id: dev_c1_wiring_diagrams
+        query: "Submit wiring diagrams"
+        expected_status: complies
+        acceptable_statuses: ["needs_human_review"]
+        expected_pages: [2]
+        trap_id: baseline_match
+        label_source: post_hoc
+      - id: dev_c1_coord_curves
+        query: "Submit time-current coordination curves prior to fabrication"
+        expected_status: missing
+        acceptable_statuses: ["needs_human_review"]
+        expected_pages: []
+        trap_id: omitted_submittal_deliverable
+        label_source: post_hoc
+      - id: dev_c1_fat_reports
+        query: "Provide Factory Acceptance Test (FAT) reports"
+        expected_status: complies
+        acceptable_statuses: ["needs_human_review"]
+        expected_pages: [2]
+        trap_id: baseline_match
+        label_source: post_hoc
+      - id: dev_c1_fat_dielectric_mech
+        query: "FAT reports witnessing dielectric and mechanical operation tests"
+        expected_status: missing
+        acceptable_statuses: ["needs_human_review"]
+        expected_pages: []
+        trap_id: partial_qualifier_omitted
+        label_source: post_hoc
+      - id: dev_c1_warranty
+        query: "Equipment shall carry a minimum warranty period of 24 months from date of commissioning"
+        expected_status: complies
+        acceptable_statuses: []
+        expected_pages: [2]
+        trap_id: baseline_match
+        label_source: post_hoc
+
+  - case_id: dev_c2
+    spec_file: data/synthetic/demo_spec_mv_switchgear.pdf
+    supplier_file: data/synthetic/bid_meridian_synthetic.pdf
+    conditions:
+      - id: dev_c2_finish
+        query: "Exterior finish paint should be ANSI 61 light gray"
+        expected_status: complies
+        acceptable_statuses: []
+        expected_pages: [2]
+        trap_id: trap_10_non_mandatory_should
+        label_source: pre_run
+      - id: dev_c2_spares
+        query: "spare circuit breaker racking handle and set of fuses"
+        expected_status: missing
+        acceptable_statuses: []
+        expected_pages: []
+        trap_id: trap_6_missing_deliverable
+        label_source: pre_run
+
+  - case_id: dev_c3
+    spec_file: data/synthetic/demo_spec_mv_switchgear.pdf
+    supplier_file: data/synthetic/bid_arcguard_synthetic.pdf
+    conditions:
+      - id: dev_c3_conflict_current
+        query: "Main bus rated continuous current shall be not less than 2000 A"
+        expected_status: needs_human_review
+        acceptable_statuses: []
+        expected_pages: [2, 3]
+        trap_id: trap_9_conflicting_numbers
+        label_source: pre_run
+
+leveling_cases:
+  - case_id: dev_lvl_1
+    spec_file: data/synthetic/demo_spec_mv_switchgear.pdf
+    bid_files:
+      - data/synthetic/bid_northwind_synthetic.pdf
+      - data/synthetic/bid_meridian_synthetic.pdf
+      - data/synthetic/bid_arcguard_synthetic.pdf
+    need_by_date: "2027-07-01"
+    assumed_award_date: "2027-01-15"
+    expected_top_bid: B2
+    expected_decision: recommend_with_conditions
+    expected_scope:
+      B1:
+        commissioning_startup: excluded
+        field_acceptance_test: excluded
+        spare_parts: excluded
+      B2:
+        commissioning_startup: included
+        spare_parts: not_stated
+      B3:
+        commissioning_startup: included
+    expected_schedule_risk:
+      B1: low
+      B2: low
+      B3: unknown

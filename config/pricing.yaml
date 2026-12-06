@@ -1,0 +1,32 @@
+# Paid-equivalent token pricing estimates (USD per 1M tokens).
+# Note: All hackathon/free-tier runs incur $0 actual cost. These figures are
+# clearly labeled reference estimates for procurement ROI reporting.
+
+pricing:
+  gemini-3.8-flash:
+    input_per_1m: 0.15
+    output_per_1m: 0.60
+  nvidia/nemotron-3-ultra-550b-a55b:
+    input_per_1m: 0.60
+    output_per_1m: 1.80
+  openai/gpt-oss-120b:
+    input_per_1m: 0.15
+    output_per_1m: 0.60
+  meta-llama/llama-3.3-70b-instruct:free:
+    input_per_1m: 0.59
+    output_per_1m: 0.79
+  meta/llama-3.1-70b-instruct:
+    input_per_1m: 0.59
+    output_per_1m: 0.79
+  llama-3.3-70b:
+    input_per_1m: 0.59
+    output_per_1m: 0.79
+  mistral-small-latest:
+    input_per_1m: 0.20
+    output_per_1m: 0.60
+  gpt-4o-mini:
+    input_per_1m: 0.15
+    output_per_1m: 0.60
+  default:
+    input_per_1m: 0.25
+    output_per_1m: 0.75

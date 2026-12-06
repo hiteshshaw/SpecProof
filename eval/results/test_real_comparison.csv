@@ -1,0 +1,5 @@
+system,count,exact_correct,exact_correct_rate,acceptable_abstain,unsafe_wrong,abstain_rate,macro_f1,citation_validity_rate,hallucinated_evidence_rate,brier_score,ece,complies_precision,complies_recall,deviates_precision,deviates_recall,missing_precision,missing_recall,needs_human_review_precision,needs_human_review_recall
+SpecProof,41,16,0.3902,10,2,0.5854,0.3416,1.0,0.0,0.4677,0.5238,0.6667,0.1818,0.0,0.0,0.9231,0.4286,0.0833,1.0
+Majority-Class,41,28,0.6829,0,11,0.0,0.2705,1.0,0.0,0.3171,0.3171,0.0,0.0,0.0,0.0,0.6829,1.0,0.0,0.0
+Plain-LLM,41,30,0.7317,0,8,0.0,0.4103,1.0,0.0,0.2437,0.2227,0.75,0.2727,0.0,0.0,0.7297,0.9643,0.0,0.0
+Naive-RAG,41,27,0.6585,1,9,0.0244,0.3522,1.0,0.0,0.2989,0.2854,0.4,0.1818,0.0,0.0,0.7353,0.8929,0.0,0.0

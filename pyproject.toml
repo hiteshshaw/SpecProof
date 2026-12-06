@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specproof"
+version = "0.1.0"
+description = "Verifiable Spec & Submittal Compliance and Bid Leveling specialist agents for electrical procurement (Kaya Track 03)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+    "pydantic>=2.7",
+    "typer>=0.12",
+    "mcp[cli]==2.3.0",
+    "pymupdf>=1.24",
+    "pdfplumber>=0.11",
+    "python-docx>=1.1",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=3.0",
+    "rapidfuzz>=3.9",
+    "pint>=0.24",
+    "python-dateutil>=2.9",
+    "httpx>=0.27",
+    "tenacity>=8.3",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "rich>=13.7",
+    "scikit-learn>=1.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pytest-timeout>=2.3",
+]
+ocr = [
+    "pytesseract>=0.3.10",
+]
+
+[project.scripts]
+specproof = "specproof.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+timeout = 30
+

@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "mode": "rule_based_initial",
+  "abstain_threshold": 0.65,
+  "weights": {
+    "citation_verified": 0.30,
+    "match_ratio": 0.15,
+    "numeric_agreement": 0.20,
+    "retrieval_score": 0.10,
+    "judge_self_confidence": 0.15,
+    "verifier_agreement": 0.10
+  },
+  "penalties": {
+    "low_text_quality": 0.25,
+    "numeric_conflict": 0.35,
+    "unresolved_placeholder": 0.40,
+    "citation_unverified": 0.45
+  },
+  "notes": "Initial rule-based calibration priors; refit on dev split via specproof.compliance.calibrate."
+}
+
