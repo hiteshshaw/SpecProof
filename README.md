@@ -110,7 +110,7 @@ Evaluated on a real 64-page catalog (`data/test_real/siemens_gm_sg.pdf`) against
 - **Data:** Only public reference PDFs (`data/SOURCES.md`) and generated fictional-vendor PDFs (`data/synthetic/`) are used; no private customer files exist in the repo.
 - **What `missing` means:** It only means *not found in the supplied PDF* after search and full-text scan, not that the vendor cannot supply it.
 - **Scans & multi-voltage catalogs:** Scanned pages without Tesseract OCR (`pip install -e ".[ocr]"`) and multi-voltage design guides (e.g., `5 kV` + `15 kV` in one PDF) are flagged as `needs_human_review` instead of guessing.
-- **Models & settings:** Uses `nvidia,groq,gemini,openrouter` failover by default (`SPECPROOF_ABSTAIN_THRESHOLD=0.65`, `SPECPROOF_TOP_K=5`, `SPECPROOF_MAX_CONCURRENCY=1`; config in `src/specproof/config.py`).
+- **Models & settings:** Uses `nvidia,groq,gemini` failover by default (`SPECPROOF_ABSTAIN_THRESHOLD=0.65`, `SPECPROOF_TOP_K=5`, `SPECPROOF_MAX_CONCURRENCY=1`; config in `src/specproof/config.py`).
 
 ---
 
