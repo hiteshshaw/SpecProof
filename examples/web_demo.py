@@ -32,10 +32,22 @@ from specproof.schemas import SCHEMA_VERSION, ComplianceOptions, ProjectContext
 
 HTML_PATH = Path(__file__).with_name("web_demo.html")
 RESULTS_DIR = REPO_ROOT / "eval" / "results"
+SYNTH_DIR = REPO_ROOT / "data" / "synthetic"
 ALLOWED_CHARTS = {
     "test_real_accuracy_bar.png",
     "test_real_risk_coverage.png",
     "test_real_confusion_matrix.png",
+}
+ALLOWED_SAMPLES = {
+    "demo_spec_mv_switchgear.pdf",
+    "bid_northwind_synthetic.pdf",
+    "bid_arcguard_synthetic.pdf",
+    "bid_meridian_synthetic.pdf",
+    "test_spec_padmount_switchgear.pdf",
+    "test_bid_cascade_synthetic.pdf",
+    "stress_guide_spec_notes.pdf",
+    "stress_scanned_page.pdf",
+    "stress_irrelevant_hvac.pdf",
 }
 
 app = FastAPI(title="SpecProof — Verifiable Spec & Bid Leveling", version=__version__)
@@ -136,9 +148,22 @@ def get_chart(chart_name: str) -> FileResponse:
     return FileResponse(path, media_type="image/png")
 
 
+@app.get("/api/samples/{sample_name}")
+def get_sample_pdf(sample_name: str) -> FileResponse:
+    """Serve allowlisted built-in synthetic sample PDFs for preview/download."""
+    if sample_name not in ALLOWED_SAMPLES:
+        raise HTTPException(status_code=404, detail="Sample file not found.")
+    path = SYNTH_DIR / sample_name
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Sample file missing on disk.")
+    return FileResponse(path, media_type="application/pdf", filename=sample_name)
+
+
 @app.post("/api/compliance")
 def create_compliance_job(
     use_sample: bool = Form(False),
+    sample_spec: str = Form("demo_spec_mv_switchgear.pdf"),
+    sample_supplier: str = Form("bid_northwind_synthetic.pdf"),
     max_requirements: int = Form(5),
     pin_provider: Optional[str] = Form(None),
     spec_file: Optional[UploadFile] = File(None),
@@ -149,9 +174,10 @@ def create_compliance_job(
     opts = ComplianceOptions(max_requirements=max(1, min(int(max_requirements), 60)))
 
     if use_sample:
-        synth = REPO_ROOT / "data" / "synthetic"
-        spec_path = synth / "demo_spec_mv_switchgear.pdf"
-        supplier_path = synth / "bid_northwind_synthetic.pdf"
+        if sample_spec not in ALLOWED_SAMPLES or sample_supplier not in ALLOWED_SAMPLES:
+            raise HTTPException(status_code=400, detail="Unknown sample PDF selection.")
+        spec_path = SYNTH_DIR / sample_spec
+        supplier_path = SYNTH_DIR / sample_supplier
         if not spec_path.exists() or not supplier_path.exists():
             raise HTTPException(status_code=404, detail="Sample synthetic PDFs not found.")
         return start_compliance_job(

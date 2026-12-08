@@ -269,6 +269,26 @@
     .work-card { padding: 24px; }
     label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 7px; letter-spacing: 0.02em; }
 
+    /* Sample Check Attachment Bar */
+    .sample-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 15px; border-radius: 13px; margin-bottom: 16px;
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.28);
+    }
+    .sample-toggle {
+      display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+      font-size: 0.9rem; font-weight: 600; color: var(--text); margin: 0;
+    }
+    .sample-toggle input[type="checkbox"] {
+      width: 17px; height: 17px; accent-color: var(--cyan); cursor: pointer; margin: 0;
+    }
+    .sample-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.8rem; }
+    .sample-link {
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: #bae6fd;
+    }
+    .sample-link:hover { background: rgba(56,189,248,0.18); text-decoration: none; }
+
     /* Custom Dropzone */
     .dropzone {
       position: relative;
@@ -496,20 +516,40 @@
 
       <!-- COMPLIANCE -->
       <div id="tab-compliance" class="glass work-card">
+        <div class="sample-bar">
+          <label class="sample-toggle">
+            <input type="checkbox" id="compAttachSample" checked onchange="toggleCompSample()" />
+            <span>Attach Built-In Sample PDFs (No upload needed)</span>
+          </label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <select id="compSamplePreset" onchange="toggleCompSample()" style="width:auto; min-width:220px; padding:6px 10px; font-size:0.84rem;">
+              <option value="demo_spec_mv_switchgear.pdf|bid_northwind_synthetic.pdf">Northwind Bid (Deviations + Expired)</option>
+              <option value="demo_spec_mv_switchgear.pdf|bid_meridian_synthetic.pdf">Meridian Bid (Award-Ready)</option>
+              <option value="demo_spec_mv_switchgear.pdf|bid_arcguard_synthetic.pdf">ArcGuard Bid (Late Schedule)</option>
+              <option value="stress_guide_spec_notes.pdf|bid_meridian_synthetic.pdf">Stress: Guide Spec Placeholders</option>
+              <option value="demo_spec_mv_switchgear.pdf|stress_scanned_page.pdf">Stress: Low-Quality Scanned PDF</option>
+              <option value="demo_spec_mv_switchgear.pdf|stress_irrelevant_hvac.pdf">Stress: Irrelevant HVAC PDF</option>
+            </select>
+            <div class="sample-links" id="compSampleLinks">
+              <a class="sample-link" href="/api/samples/demo_spec_mv_switchgear.pdf" target="_blank">View Spec PDF</a>
+              <a class="sample-link" href="/api/samples/bid_northwind_synthetic.pdf" target="_blank">View Bid PDF</a>
+            </div>
+          </div>
+        </div>
         <div class="grid-2">
           <div>
             <label>Specification Document (.pdf, .docx, .txt)</label>
             <div class="dropzone" ondragover="dzDrag(event,this,true)" ondragleave="dzDrag(event,this,false)" ondrop="dzDrag(event,this,false)">
-              <input type="file" id="compSpec" accept=".pdf,.docx,.txt,.md" onchange="dzLabel(this,'compSpecLbl')" />
-              <span id="compSpecLbl" class="dz-text">Drop specification file or click to browse</span>
+              <input type="file" id="compSpec" accept=".pdf,.docx,.txt,.md" onchange="dzLabel(this,'compSpecLbl','compAttachSample')" />
+              <span id="compSpecLbl" class="dz-text has-file">Sample attached: demo_spec_mv_switchgear.pdf</span>
               <span class="dz-pill">Browse</span>
             </div>
           </div>
           <div>
             <label>Supplier Bid / Catalog (.pdf, .docx, .txt)</label>
             <div class="dropzone" ondragover="dzDrag(event,this,true)" ondragleave="dzDrag(event,this,false)" ondrop="dzDrag(event,this,false)">
-              <input type="file" id="compSup" accept=".pdf,.docx,.txt,.md" onchange="dzLabel(this,'compSupLbl')" />
-              <span id="compSupLbl" class="dz-text">Drop supplier PDF or click to browse</span>
+              <input type="file" id="compSup" accept=".pdf,.docx,.txt,.md" onchange="dzLabel(this,'compSupLbl','compAttachSample')" />
+              <span id="compSupLbl" class="dz-text has-file">Sample attached: bid_northwind_synthetic.pdf</span>
               <span class="dz-pill">Browse</span>
             </div>
           </div>
@@ -529,8 +569,8 @@
           </div>
         </div>
         <div class="btn-row" style="margin-top:20px;">
-          <button class="btn btn-primary" onclick="runCompliance(false)">Run Uploaded Compliance Check</button>
-          <button class="btn btn-glass" onclick="runCompliance(true)">Run Built-In Sample (Northwind Bid)</button>
+          <button class="btn btn-primary" onclick="runCompliance()">Run Compliance Check</button>
+          <button class="btn btn-glass" onclick="runCompliance(true)">Force Quick Sample Check</button>
         </div>
         <div id="compError" class="error-box"></div>
         <div id="compProgress" class="progress-box">
@@ -544,20 +584,32 @@
 
       <!-- LEVELING -->
       <div id="tab-leveling" class="glass work-card hidden">
+        <div class="sample-bar">
+          <label class="sample-toggle">
+            <input type="checkbox" id="lvlAttachSample" checked onchange="toggleLvlSample()" />
+            <span>Attach Built-In 3-Bid Switchgear Sample (No upload needed)</span>
+          </label>
+          <div class="sample-links">
+            <a class="sample-link" href="/api/samples/demo_spec_mv_switchgear.pdf" target="_blank">Spec</a>
+            <a class="sample-link" href="/api/samples/bid_northwind_synthetic.pdf" target="_blank">Northwind</a>
+            <a class="sample-link" href="/api/samples/bid_arcguard_synthetic.pdf" target="_blank">ArcGuard</a>
+            <a class="sample-link" href="/api/samples/bid_meridian_synthetic.pdf" target="_blank">Meridian</a>
+          </div>
+        </div>
         <div class="grid-2">
           <div>
             <label>Specification Document (.pdf, .docx, .txt)</label>
             <div class="dropzone" ondragover="dzDrag(event,this,true)" ondragleave="dzDrag(event,this,false)" ondrop="dzDrag(event,this,false)">
-              <input type="file" id="lvlSpec" accept=".pdf,.docx,.txt,.md" onchange="dzLabel(this,'lvlSpecLbl')" />
-              <span id="lvlSpecLbl" class="dz-text">Drop specification file or click to browse</span>
+              <input type="file" id="lvlSpec" accept=".pdf,.docx,.txt,.md" onchange="dzLabel(this,'lvlSpecLbl','lvlAttachSample')" />
+              <span id="lvlSpecLbl" class="dz-text has-file">Sample attached: demo_spec_mv_switchgear.pdf</span>
               <span class="dz-pill">Browse</span>
             </div>
           </div>
           <div>
             <label>Vendor Bid PDFs (Select 2 or more)</label>
             <div class="dropzone" ondragover="dzDrag(event,this,true)" ondragleave="dzDrag(event,this,false)" ondrop="dzDrag(event,this,false)">
-              <input type="file" id="lvlBids" accept=".pdf,.docx,.txt,.md" multiple onchange="dzLabel(this,'lvlBidsLbl')" />
-              <span id="lvlBidsLbl" class="dz-text">Drop multiple bid PDFs or click to browse</span>
+              <input type="file" id="lvlBids" accept=".pdf,.docx,.txt,.md" multiple onchange="dzLabel(this,'lvlBidsLbl','lvlAttachSample')" />
+              <span id="lvlBidsLbl" class="dz-text has-file">Sample attached: 3 vendor bids (Northwind, ArcGuard, Meridian)</span>
               <span class="dz-pill">Browse</span>
             </div>
           </div>
@@ -592,8 +644,8 @@
           <input type="text" id="lvlAllowances" class="mono" value='{"commissioning_startup": 25000, "delivery_freight": 8000, "offloading_setting": 6000}' />
         </div>
         <div class="btn-row" style="margin-top:20px;">
-          <button class="btn btn-primary" onclick="runLeveling(false)">Run Uploaded Multi-Bid Leveling</button>
-          <button class="btn btn-glass" onclick="runLeveling(true)">Run Built-In 3-Bid Sample</button>
+          <button class="btn btn-primary" onclick="runLeveling()">Run Multi-Bid Leveling</button>
+          <button class="btn btn-glass" onclick="runLeveling(true)">Force 3-Bid Sample Check</button>
         </div>
         <div id="lvlError" class="error-box"></div>
         <div id="lvlProgress" class="progress-box">
@@ -666,13 +718,66 @@
       el.classList.toggle("drag", on);
     }
 
-    function dzLabel(input, lblId) {
+    function dzLabel(input, lblId, sampleCheckboxId) {
       const el = document.getElementById(lblId);
       if (!input.files || !input.files.length) return;
+      if (sampleCheckboxId) {
+        const cb = document.getElementById(sampleCheckboxId);
+        if (cb) cb.checked = false;
+      }
       el.classList.add("has-file");
       el.textContent = input.files.length === 1
         ? input.files[0].name
         : `${input.files.length} files selected`;
+    }
+
+    function toggleCompSample() {
+      const on = document.getElementById("compAttachSample").checked;
+      const preset = document.getElementById("compSamplePreset").value.split("|");
+      const specName = preset[0];
+      const supName = preset[1];
+      document.getElementById("compSampleLinks").innerHTML = `
+        <a class="sample-link" href="/api/samples/${esc(specName)}" target="_blank">View Spec PDF</a>
+        <a class="sample-link" href="/api/samples/${esc(supName)}" target="_blank">View Bid PDF</a>
+      `;
+      const sLbl = document.getElementById("compSpecLbl");
+      const bLbl = document.getElementById("compSupLbl");
+      if (on) {
+        sLbl.textContent = "Sample attached: " + specName;
+        bLbl.textContent = "Sample attached: " + supName;
+        sLbl.classList.add("has-file");
+        bLbl.classList.add("has-file");
+      } else {
+        if (!document.getElementById("compSpec").files.length) {
+          sLbl.textContent = "Drop specification file or click to browse";
+          sLbl.classList.remove("has-file");
+        }
+        if (!document.getElementById("compSup").files.length) {
+          bLbl.textContent = "Drop supplier PDF or click to browse";
+          bLbl.classList.remove("has-file");
+        }
+      }
+    }
+
+    function toggleLvlSample() {
+      const on = document.getElementById("lvlAttachSample").checked;
+      const sLbl = document.getElementById("lvlSpecLbl");
+      const bLbl = document.getElementById("lvlBidsLbl");
+      if (on) {
+        sLbl.textContent = "Sample attached: demo_spec_mv_switchgear.pdf";
+        bLbl.textContent = "Sample attached: 3 vendor bids (Northwind, ArcGuard, Meridian)";
+        sLbl.classList.add("has-file");
+        bLbl.classList.add("has-file");
+      } else {
+        if (!document.getElementById("lvlSpec").files.length) {
+          sLbl.textContent = "Drop specification file or click to browse";
+          sLbl.classList.remove("has-file");
+        }
+        if (!document.getElementById("lvlBids").files.length) {
+          bLbl.textContent = "Drop multiple bid PDFs or click to browse";
+          bLbl.classList.remove("has-file");
+        }
+      }
     }
 
     function switchTab(name, btn) {
@@ -774,11 +879,15 @@
       }
     }
 
-    async function runCompliance(useSample) {
+    async function runCompliance(forceSample) {
       const errBox = document.getElementById("compError");
       errBox.style.display = "none";
+      const useSample = forceSample === true || document.getElementById("compAttachSample").checked;
+      const preset = document.getElementById("compSamplePreset").value.split("|");
       const fd = new FormData();
       fd.append("use_sample", useSample ? "true" : "false");
+      fd.append("sample_spec", preset[0]);
+      fd.append("sample_supplier", preset[1]);
       fd.append("max_requirements", document.getElementById("compLimit").value);
       fd.append("pin_provider", document.getElementById("compProvider").value);
       if (!useSample) {
@@ -797,9 +906,10 @@
       await pollJob(data.job_id, "comp", "compliance");
     }
 
-    async function runLeveling(useSample) {
+    async function runLeveling(forceSample) {
       const errBox = document.getElementById("lvlError");
       errBox.style.display = "none";
+      const useSample = forceSample === true || document.getElementById("lvlAttachSample").checked;
       const fd = new FormData();
       fd.append("use_sample", useSample ? "true" : "false");
       fd.append("need_by_date", document.getElementById("lvlNeedBy").value);
