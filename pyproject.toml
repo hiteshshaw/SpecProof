@@ -40,6 +40,11 @@ dev = [
 ocr = [
     "pytesseract>=0.3.10",
 ]
+web = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+]
 
 [project.scripts]
 specproof = "specproof.cli:app"

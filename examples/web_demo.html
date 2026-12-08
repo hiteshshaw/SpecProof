@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpecProof — Verifiable Spec Compliance &amp; Bid Leveling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050814;
+      --glass: rgba(255, 255, 255, 0.055);
+      --glass-strong: rgba(255, 255, 255, 0.09);
+      --glass-input: rgba(7, 12, 26, 0.62);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --highlight: rgba(255, 255, 255, 0.22);
+      --text: #f3f6ff;
+      --muted: #9aa7c7;
+      --dim: #6f7d9d;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --amber: #fbbf24;
+      --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--highlight);
+      --blur: blur(22px) saturate(145%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI Variable", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient glassmorphic backdrop */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.42;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, #0ea5e9, transparent 70%); top: -140px; left: -90px; }
+    .orb-2 { width: 480px; height: 480px; background: radial-gradient(circle, #6366f1, transparent 70%); top: 120px; right: -120px; animation-delay: -6s; }
+    .orb-3 { width: 420px; height: 420px; background: radial-gradient(circle, #10b981, transparent 70%); bottom: -140px; left: 32%; opacity: 0.25; animation-delay: -11s; }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(36px, 24px) scale(1.07); }
+    }
+
+    code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Floating Glass Nav */
+    .nav-shell {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      max-width: 1140px;
+      margin: 14px auto 0;
+      padding: 0 18px;
+    }
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(14, 21, 42, 0.65);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--highlight);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.28), rgba(99,102,241,0.28));
+      border: 1px solid rgba(56,189,248,0.5);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+      display: grid; place-items: center;
+    }
+    .nav-links { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+    .nav-links a {
+      padding: 6px 13px; border-radius: 999px; font-size: 0.87rem; font-weight: 500; color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.08); }
+
+    .status-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: default;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+    .status-dot.online { background: var(--emerald); box-shadow: 0 0 10px rgba(52,211,153,0.85); }
+    .status-pop {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: 240px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(11, 17, 36, 0.92);
+      backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-glass);
+      z-index: 60;
+    }
+    .status-chip:hover .status-pop { display: block; }
+    .pop-row { display: flex; justify-content: space-between; font-size: 0.8rem; padding: 4px 0; color: var(--muted); }
+    .pop-row strong { color: var(--text); }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 18px 80px; }
+
+    /* Shared Glass Surface */
+    .glass {
+      background: linear-gradient(155deg, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0.022) 100%);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-glass);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      padding: 36px 0 46px;
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 20px; } }
+    .tag-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); color: #bae6fd;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.035em;
+      background: linear-gradient(180deg, #ffffff 30%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-copy {
+      margin: 16px 0 24px;
+      font-size: 1.04rem;
+      color: var(--muted);
+      max-width: 580px;
+    }
+
+    /* Buttons */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 11px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 12px; font-weight: 600; font-size: 0.92rem;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #050a18;
+      box-shadow: 0 8px 24px rgba(56,189,248,0.28), inset 0 1px 0 rgba(255,255,255,0.55);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(56,189,248,0.36); }
+    .btn-glass {
+      background: rgba(255,255,255,0.07);
+      border-color: var(--border);
+      color: var(--text);
+      backdrop-filter: blur(12px);
+    }
+    .btn-glass:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.26); }
+
+    /* Hero Verification Preview Panel */
+    .proof-panel { padding: 20px; position: relative; }
+    .proof-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-soft);
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .proof-row {
+      padding: 12px 14px; border-radius: 13px;
+      background: rgba(7, 12, 26, 0.55); border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .proof-row:last-child { margin-bottom: 0; }
+    .proof-title { font-weight: 600; font-size: 0.88rem; }
+    .proof-sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    .chip {
+      padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; white-space: nowrap;
+    }
+    .chip-green { background: rgba(52,211,153,0.15); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
+    .chip-amber { background: rgba(251,191,36,0.15); color: #fde68a; border: 1px solid rgba(251,191,36,0.35); }
+    .chip-rose { background: rgba(251,113,133,0.15); color: #fecdd3; border: 1px solid rgba(251,113,133,0.35); }
+    .chip-cyan { background: rgba(56,189,248,0.14); color: #bae6fd; border: 1px solid rgba(56,189,248,0.35); }
+    .chip-slate { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.3); }
+
+    section { margin-bottom: 54px; }
+    .sec-head { margin-bottom: 20px; }
+    .sec-head h2 { margin: 0 0 6px; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    .step-card { padding: 18px; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .step-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.24); }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+      background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.35); color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 0.98rem; font-weight: 600; }
+    .step-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    /* Segmented Glass Switcher */
+    .seg-tabs {
+      display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px;
+      border-radius: 14px; background: rgba(255,255,255,0.045); border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .seg-btn {
+      background: transparent; border: none; color: var(--muted);
+      padding: 9px 18px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .seg-btn.active {
+      background: rgba(255,255,255,0.12);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .work-card { padding: 24px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 7px; letter-spacing: 0.02em; }
+
+    /* Custom Dropzone */
+    .dropzone {
+      position: relative;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 14px; border-radius: 12px;
+      background: var(--glass-input);
+      border: 1px dashed rgba(255,255,255,0.22);
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--cyan); background: rgba(56,189,248,0.08); }
+    .dropzone input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%;
+    }
+    .dz-text { font-size: 0.86rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dz-text.has-file { color: var(--text); font-weight: 600; }
+    .dz-pill {
+      font-size: 0.74rem; padding: 3px 9px; border-radius: 8px;
+      background: rgba(255,255,255,0.08); color: var(--text); flex-shrink: 0;
+    }
+
+    input[type="text"], input[type="date"], input[type="number"], select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--glass-input);
+      color: var(--text); font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(56,189,248,0.16); }
+
+    .progress-box { display: none; margin-top: 18px; padding: 14px; border-radius: 12px; background: rgba(7,12,26,0.55); border: 1px solid var(--border-soft); }
+    .bar-bg { height: 8px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; }
+    .bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--emerald));
+      transition: width 0.3s ease;
+    }
+    .error-box {
+      display: none; margin-top: 14px; padding: 12px 14px; border-radius: 11px;
+      background: rgba(251,113,133,0.12); border: 1px solid rgba(251,113,133,0.38); color: #fecdd3; font-size: 0.88rem;
+    }
+
+    /* Result KPI Tiles */
+    .kpi {
+      padding: 14px 16px; border-radius: 14px;
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border-soft);
+    }
+    .kpi .k { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi .v { font-size: 1.55rem; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0; }
+    .f-btn {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border-soft); color: var(--muted);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .f-btn.active { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.45); color: #e0f2fe; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+    .quote {
+      font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.78rem;
+      background: rgba(7,12,26,0.65); border-left: 3px solid var(--cyan);
+      padding: 7px 10px; margin-top: 6px; border-radius: 6px; color: #dbeafe;
+    }
+
+    .callout {
+      padding: 15px 18px; border-radius: 14px; margin-bottom: 18px; font-size: 0.9rem;
+      background: linear-gradient(135deg, rgba(56,189,248,0.09), rgba(99,102,241,0.07));
+      border: 1px solid rgba(56,189,248,0.28); color: #e2ebff;
+    }
+
+    .chart-card { padding: 14px; transition: transform 0.2s ease; cursor: zoom-in; }
+    .chart-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.24); }
+    .chart-card h4 { margin: 0 0 10px; font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+    .chart-card img { width: 100%; height: auto; border-radius: 10px; background: #fff; display: block; }
+
+    /* Lightbox modal */
+    .modal {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(4, 7, 17, 0.82); backdrop-filter: blur(10px);
+      align-items: center; justify-content: center; padding: 24px;
+    }
+    .modal.open { display: flex; }
+    .modal img { max-width: min(960px, 95vw); max-height: 86vh; border-radius: 14px; background: #fff; box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
+
+    .hidden { display: none; }
+    details summary { cursor: pointer; color: var(--cyan); font-weight: 600; margin-top: 14px; font-size: 0.88rem; }
+    pre {
+      background: rgba(5, 9, 20, 0.85); border: 1px solid var(--border-soft); border-radius: 12px;
+      padding: 14px; overflow-x: auto; font-size: 0.78rem; max-height: 420px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft); padding-top: 24px; margin-top: 56px;
+      color: var(--muted); font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="nav-shell">
+    <nav class="navbar">
+      <a href="#overview" class="brand">
+        <span class="brand-mark">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </span>
+        <span>SpecProof</span>
+      </a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="https://github.com/hiteshshaw/SpecProof" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="status-chip" id="healthChip">
+        <span class="status-dot" id="healthDot"></span>
+        <span id="healthSummary">Checking models...</span>
+        <div class="status-pop" id="healthPop">Loading...</div>
+      </div>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <!-- HERO -->
+    <section id="overview" class="hero">
+      <div>
+        <div class="tag-pill">Electrical Procurement AI &bull; CLI &amp; MCP Server</div>
+        <h1>Verify Every Supplier Bid with Quotes &amp; Math, Not Guesses.</h1>
+        <p class="hero-copy">
+          SpecProof checks technical specifications against supplier PDFs using verbatim page proof, deterministic Python unit conversions, and a safety stop whenever evidence is missing or unclear.
+        </p>
+        <div class="btn-row">
+          <a href="#workspace" class="btn btn-primary" onclick="selectWorkspace('compliance')">Try Compliance Check</a>
+          <a href="#workspace" class="btn btn-glass" onclick="selectWorkspace('leveling')">Compare 3 Sample Bids</a>
+          <a href="#benchmarks" class="btn btn-glass">View Real Catalog Data</a>
+        </div>
+      </div>
+
+      <div class="glass proof-panel">
+        <div class="proof-header">
+          <span>Verification Engine Snapshot</span>
+          <span class="chip chip-cyan mono">test_real (N=41)</span>
+        </div>
+        <div class="proof-row">
+          <div>
+            <div class="proof-title">Unsafe Confident Errors</div>
+            <div class="proof-sub">Cut 4x–5.5x vs. Plain-LLM &amp; Naive-RAG baselines</div>
+          </div>
+          <span class="chip chip-green mono">2 / 41 (4.88%)</span>
+        </div>
+        <div class="proof-row">
+          <div>
+            <div class="proof-title">Citation Verification</div>
+            <div class="proof-sub">Fuzzy quote match (&ge; 0.92) + exact numeric match</div>
+          </div>
+          <span class="chip chip-green mono">100.0% Valid</span>
+        </div>
+        <div class="proof-row">
+          <div>
+            <div class="proof-title">Answered Exact Accuracy</div>
+            <div class="proof-sub">Accuracy on items not routed to human review</div>
+          </div>
+          <span class="chip chip-cyan mono">82.35%</span>
+        </div>
+        <div class="proof-row">
+          <div>
+            <div class="proof-title">Safety Stop (Abstentions)</div>
+            <div class="proof-sub">Unclear or conflicting catalog terms flagged early</div>
+          </div>
+          <span class="chip chip-amber mono">58.54% Review</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKFLOW STEPS -->
+    <section>
+      <div class="sec-head">
+        <h2>Four-Stage Trust Pipeline</h2>
+        <p>Deterministic Python verification guards wrap every LLM step so silent risks never pass through.</p>
+      </div>
+      <div class="grid-4">
+        <div class="glass step-card">
+          <div class="step-badge">01</div>
+          <h3>Split Spec Cleanly</h3>
+          <p>Breaks complex specification paragraphs into atomic rules and logs skipped or duplicate lines explicitly.</p>
+        </div>
+        <div class="glass step-card">
+          <div class="step-badge">02</div>
+          <h3>Search Whole PDF</h3>
+          <p>Runs hybrid BM25 + semantic retrieval plus a full-document absence scan before marking anything missing.</p>
+        </div>
+        <div class="glass step-card">
+          <div class="step-badge">03</div>
+          <h3>Verify Quote &amp; Units</h3>
+          <p>Checks quoted text verbatim against PDF pages and converts electrical units (A/kA, weeks/days) in Python.</p>
+        </div>
+        <div class="glass step-card">
+          <div class="step-badge">04</div>
+          <h3>Rank &amp; Level Bids</h3>
+          <p>Normalizes prices with allowances, computes schedule float after submittal approval, and enforces blockers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WORKSPACE -->
+    <section id="workspace">
+      <div class="sec-head">
+        <h2>Interactive Workspace</h2>
+        <p>Upload your own PDF/DOCX/TXT documents or run the built-in switchgear fixtures in one click (use <strong>Mock</strong> mode for instant offline testing).</p>
+      </div>
+
+      <div class="seg-tabs">
+        <button id="btnTabCompliance" class="seg-btn active" onclick="switchTab('compliance', this)">Single-Bid Compliance</button>
+        <button id="btnTabLeveling" class="seg-btn" onclick="switchTab('leveling', this)">Multi-Bid Leveling</button>
+      </div>
+
+      <!-- COMPLIANCE -->
+      <div id="tab-compliance" class="glass work-card">
+        <div class="grid-2">
+          <div>
+            <label>Specification Document (.pdf, .docx, .txt)</label>
+            <div class="dropzone" ondragover="dzDrag(event,this,true)" ondragleave="dzDrag(event,this,false)" ondrop="dzDrag(event,this,false)">
+              <input type="file" id="compSpec" accept=".pdf,.docx,.txt,.md" onchange="dzLabel(this,'compSpecLbl')" />
+              <span id="compSpecLbl" class="dz-text">Drop specification file or click to browse</span>
+              <span class="dz-pill">Browse</span>
+            </div>
+          </div>
+          <div>
+            <label>Supplier Bid / Catalog (.pdf, .docx, .txt)</label>
+            <div class="dropzone" ondragover="dzDrag(event,this,true)" ondragleave="dzDrag(event,this,false)" ondrop="dzDrag(event,this,false)">
+              <input type="file" id="compSup" accept=".pdf,.docx,.txt,.md" onchange="dzLabel(this,'compSupLbl')" />
+              <span id="compSupLbl" class="dz-text">Drop supplier PDF or click to browse</span>
+              <span class="dz-pill">Browse</span>
+            </div>
+          </div>
+          <div>
+            <label>Max Requirements to Check</label>
+            <input type="number" id="compLimit" value="5" min="1" max="60" />
+          </div>
+          <div>
+            <label>LLM Provider</label>
+            <select id="compProvider">
+              <option value="">Auto failover (.env keys)</option>
+              <option value="nvidia">NVIDIA NIM</option>
+              <option value="groq">Groq</option>
+              <option value="gemini">Gemini</option>
+              <option value="mock">Mock (Instant Offline Preview)</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:20px;">
+          <button class="btn btn-primary" onclick="runCompliance(false)">Run Uploaded Compliance Check</button>
+          <button class="btn btn-glass" onclick="runCompliance(true)">Run Built-In Sample (Northwind Bid)</button>
+        </div>
+        <div id="compError" class="error-box"></div>
+        <div id="compProgress" class="progress-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:8px;">
+            <span id="compStage">Starting...</span>
+            <span id="compPct" class="mono">0%</span>
+          </div>
+          <div class="bar-bg"><div id="compBar" class="bar-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- LEVELING -->
+      <div id="tab-leveling" class="glass work-card hidden">
+        <div class="grid-2">
+          <div>
+            <label>Specification Document (.pdf, .docx, .txt)</label>
+            <div class="dropzone" ondragover="dzDrag(event,this,true)" ondragleave="dzDrag(event,this,false)" ondrop="dzDrag(event,this,false)">
+              <input type="file" id="lvlSpec" accept=".pdf,.docx,.txt,.md" onchange="dzLabel(this,'lvlSpecLbl')" />
+              <span id="lvlSpecLbl" class="dz-text">Drop specification file or click to browse</span>
+              <span class="dz-pill">Browse</span>
+            </div>
+          </div>
+          <div>
+            <label>Vendor Bid PDFs (Select 2 or more)</label>
+            <div class="dropzone" ondragover="dzDrag(event,this,true)" ondragleave="dzDrag(event,this,false)" ondrop="dzDrag(event,this,false)">
+              <input type="file" id="lvlBids" accept=".pdf,.docx,.txt,.md" multiple onchange="dzLabel(this,'lvlBidsLbl')" />
+              <span id="lvlBidsLbl" class="dz-text">Drop multiple bid PDFs or click to browse</span>
+              <span class="dz-pill">Browse</span>
+            </div>
+          </div>
+          <div>
+            <label>Project Need-By Date</label>
+            <input type="date" id="lvlNeedBy" value="2027-07-01" />
+          </div>
+          <div>
+            <label>Assumed Award Date</label>
+            <input type="date" id="lvlAward" value="2027-01-15" />
+          </div>
+          <div>
+            <label>Submittal Approval Days</label>
+            <input type="number" id="lvlApproval" value="30" min="0" max="365" />
+          </div>
+          <div>
+            <label>Max Requirements &amp; Provider</label>
+            <div style="display:flex; gap:8px;">
+              <input type="number" id="lvlLimit" value="8" min="1" max="60" style="width:92px;" />
+              <select id="lvlProvider">
+                <option value="">Auto failover (.env keys)</option>
+                <option value="nvidia">NVIDIA NIM</option>
+                <option value="groq">Groq</option>
+                <option value="gemini">Gemini</option>
+                <option value="mock">Mock (Instant Offline Preview)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <label>Scope Allowances (USD JSON)</label>
+          <input type="text" id="lvlAllowances" class="mono" value='{"commissioning_startup": 25000, "delivery_freight": 8000, "offloading_setting": 6000}' />
+        </div>
+        <div class="btn-row" style="margin-top:20px;">
+          <button class="btn btn-primary" onclick="runLeveling(false)">Run Uploaded Multi-Bid Leveling</button>
+          <button class="btn btn-glass" onclick="runLeveling(true)">Run Built-In 3-Bid Sample</button>
+        </div>
+        <div id="lvlError" class="error-box"></div>
+        <div id="lvlProgress" class="progress-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:8px;">
+            <span id="lvlStage">Starting...</span>
+            <span id="lvlPct" class="mono">0%</span>
+          </div>
+          <div class="bar-bg"><div id="lvlBar" class="bar-fill"></div></div>
+        </div>
+      </div>
+
+      <div id="resultsCard" class="glass work-card hidden" style="margin-top:18px;"></div>
+    </section>
+
+    <!-- BENCHMARKS -->
+    <section id="benchmarks">
+      <div class="sec-head">
+        <h2>Held-Out Real Catalog Benchmark (<code>test_real</code>, N = 41)</h2>
+        <p>Evaluated against a 64-page Siemens catalog (<code>siemens_gm_sg.pdf</code>) using <code>nvidia/nemotron-3-ultra-550b-a55b</code>.</p>
+      </div>
+
+      <div class="callout">
+        <strong>Transparent Trade-off:</strong> SpecProof has the <strong>lowest exact accuracy</strong> (<code>39.02%</code>, 16/41) and <strong>abstains on <code>58.54%</code></strong> (24/41: 2 exact + 22 non-exact — 10 acceptable under labels, 12 over-cautious), while delivering the <strong>lowest unsafe error rate (<code>2 of 41</code>, <code>4.88%</code>)</strong> vs. 8–11 for baselines and <strong><code>82.35%</code></strong> exact accuracy on answered items. Note: <code>deviates</code> has <code>support=0</code> in <code>test_real</code>, and synthetic dev cases (7/7 exact) are easier than the real catalog.
+      </div>
+
+      <div class="glass work-card" style="margin-bottom:18px;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>Exact Correct</th>
+                <th>Acceptable Abstain</th>
+                <th>Unsafe Wrong</th>
+                <th>Answered Exact Acc.</th>
+                <th>Macro-F1</th>
+                <th>Citation Validity</th>
+                <th>Hallucinated Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="benchRows">
+              <tr><td colspan="8" style="color:var(--muted)">Loading saved benchmark metrics...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="chartGrid" class="grid-3"></div>
+    </section>
+
+    <footer>
+      <div><strong>SpecProof</strong> &bull; Hitesh Kumar Shaw (Team Lead), Shravan Giri, Sachin Kumar &amp; Priyanshu Pradhan &bull; Chaibasa Engineering College</div>
+      <div><a href="https://github.com/hiteshshaw/SpecProof" target="_blank" rel="noopener">github.com/hiteshshaw/SpecProof</a></div>
+    </footer>
+  </div>
+
+  <div id="chartModal" class="modal" onclick="this.classList.remove('open')">
+    <img id="chartModalImg" src="" alt="Chart Preview" />
+  </div>
+
+  <script>
+    let _lastCompliance = null;
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    function dzDrag(ev, el, on) {
+      ev.stopPropagation();
+      el.classList.toggle("drag", on);
+    }
+
+    function dzLabel(input, lblId) {
+      const el = document.getElementById(lblId);
+      if (!input.files || !input.files.length) return;
+      el.classList.add("has-file");
+      el.textContent = input.files.length === 1
+        ? input.files[0].name
+        : `${input.files.length} files selected`;
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-compliance").classList.toggle("hidden", name !== "compliance");
+      document.getElementById("tab-leveling").classList.toggle("hidden", name !== "leveling");
+    }
+
+    function selectWorkspace(name) {
+      const btn = document.getElementById(name === "leveling" ? "btnTabLeveling" : "btnTabCompliance");
+      switchTab(name, btn);
+    }
+
+    async function loadHealth() {
+      try {
+        const res = await fetch("/api/health");
+        const data = await res.json();
+        const ready = (data.providers || []).filter(p => p.available);
+        document.getElementById("healthDot").classList.toggle("online", ready.length > 0);
+        document.getElementById("healthSummary").textContent = ready.length
+          ? `${ready.length} Provider${ready.length > 1 ? 's' : ''} Ready`
+          : "Mock Mode Ready";
+        document.getElementById("healthPop").innerHTML = (data.providers || []).map(p => `
+          <div class="pop-row">
+            <strong>${esc(p.name)}</strong>
+            <span style="color:${p.available ? '#34d399' : '#6f7d9d'}">${p.available ? 'ready' : 'no key'}</span>
+          </div>
+        `).join("");
+      } catch (e) {
+        document.getElementById("healthSummary").textContent = "Server Offline";
+      }
+    }
+
+    async function loadBenchmarks() {
+      try {
+        const res = await fetch("/api/benchmarks");
+        if (!res.ok) return;
+        const data = await res.json();
+        const fmtPct = v => (Number(v || 0) * 100).toFixed(2) + "%";
+        document.getElementById("benchRows").innerHTML = (data.systems || []).map(s => {
+          const isSp = s.name === "SpecProof";
+          return `<tr style="${isSp ? 'background:rgba(56,189,248,0.08);' : ''}">
+            <td><strong>${esc(s.name)}</strong></td>
+            <td>${fmtPct(s.exact_correct_rate)} (${s.exact_correct}/${s.count})</td>
+            <td>${fmtPct(s.acceptable_abstain_rate)} (${s.acceptable_abstain})</td>
+            <td><span class="chip ${isSp ? 'chip-green' : 'chip-rose'}">${fmtPct(s.unsafe_wrong_rate)} (${s.unsafe_wrong})</span></td>
+            <td><strong>${fmtPct(s.answered_exact_accuracy)}</strong></td>
+            <td>${Number(s.macro_f1 || 0).toFixed(4)}</td>
+            <td>${fmtPct(s.citation_validity_rate)}</td>
+            <td>${fmtPct(s.hallucinated_evidence_rate)}</td>
+          </tr>`;
+        }).join("");
+
+        document.getElementById("chartGrid").innerHTML = (data.charts || []).map(c => `
+          <div class="glass chart-card" onclick="openChart('${esc(c.url)}')">
+            <h4>${esc(c.title)}</h4>
+            <img src="${esc(c.url)}" alt="${esc(c.title)}" loading="lazy" />
+          </div>
+        `).join("");
+      } catch (e) {
+        document.getElementById("benchRows").innerHTML = `<tr><td colspan="8">Could not load benchmarks.</td></tr>`;
+      }
+    }
+
+    function openChart(url) {
+      document.getElementById("chartModalImg").src = url;
+      document.getElementById("chartModal").classList.add("open");
+    }
+
+    async function pollJob(jobId, prefix, mode) {
+      const errBox = document.getElementById(prefix + "Error");
+      const progBox = document.getElementById(prefix + "Progress");
+      const stageEl = document.getElementById(prefix + "Stage");
+      const pctEl = document.getElementById(prefix + "Pct");
+      const barEl = document.getElementById(prefix + "Bar");
+      progBox.style.display = "block";
+
+      while (true) {
+        const r = await fetch(`/api/jobs/${jobId}`);
+        const st = await r.json();
+        const calls = st.provider_calls ? st.provider_calls.total : 0;
+        stageEl.textContent = `${st.stage} (${st.elapsed_seconds}s, ${calls} LLM calls)`;
+        pctEl.textContent = `${st.percent}%`;
+        barEl.style.width = `${st.percent}%`;
+
+        if (st.status === "completed") {
+          const res = await fetch(`/api/jobs/${jobId}/result`);
+          const report = await res.json();
+          renderResult(mode, report);
+          return;
+        }
+        if (st.status === "failed") {
+          errBox.textContent = st.error || "Job failed.";
+          errBox.style.display = "block";
+          return;
+        }
+        await new Promise(ok => setTimeout(ok, 1000));
+      }
+    }
+
+    async function runCompliance(useSample) {
+      const errBox = document.getElementById("compError");
+      errBox.style.display = "none";
+      const fd = new FormData();
+      fd.append("use_sample", useSample ? "true" : "false");
+      fd.append("max_requirements", document.getElementById("compLimit").value);
+      fd.append("pin_provider", document.getElementById("compProvider").value);
+      if (!useSample) {
+        const sf = document.getElementById("compSpec").files[0];
+        const bf = document.getElementById("compSup").files[0];
+        if (sf) fd.append("spec_file", sf);
+        if (bf) fd.append("supplier_file", bf);
+      }
+      const res = await fetch("/api/compliance", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        errBox.textContent = data.detail || "Failed to start job.";
+        errBox.style.display = "block";
+        return;
+      }
+      await pollJob(data.job_id, "comp", "compliance");
+    }
+
+    async function runLeveling(useSample) {
+      const errBox = document.getElementById("lvlError");
+      errBox.style.display = "none";
+      const fd = new FormData();
+      fd.append("use_sample", useSample ? "true" : "false");
+      fd.append("need_by_date", document.getElementById("lvlNeedBy").value);
+      fd.append("assumed_award_date", document.getElementById("lvlAward").value);
+      fd.append("approval_duration_days", document.getElementById("lvlApproval").value);
+      fd.append("allowances_json", document.getElementById("lvlAllowances").value);
+      fd.append("max_requirements", document.getElementById("lvlLimit").value);
+      fd.append("pin_provider", document.getElementById("lvlProvider").value);
+      if (!useSample) {
+        const sf = document.getElementById("lvlSpec").files[0];
+        const bfs = document.getElementById("lvlBids").files;
+        if (sf) fd.append("spec_file", sf);
+        for (const f of bfs) fd.append("bid_files", f);
+      }
+      const res = await fetch("/api/leveling", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        errBox.textContent = data.detail || "Failed to start job.";
+        errBox.style.display = "block";
+        return;
+      }
+      await pollJob(data.job_id, "lvl", "leveling");
+    }
+
+    function chipClass(status) {
+      if (status === "complies") return "chip-green";
+      if (status === "deviates") return "chip-rose";
+      if (status === "needs_human_review") return "chip-amber";
+      return "chip-slate";
+    }
+
+    function filterComplianceRows(statusFilter, btn) {
+      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderComplianceTable(_lastCompliance, statusFilter);
+    }
+
+    function renderComplianceTable(data, statusFilter) {
+      const rows = [];
+      for (const req of (data.requirements || [])) {
+        for (const cond of (req.conditions || [])) {
+          if (statusFilter !== "all" && cond.status !== statusFilter) continue;
+          const cites = (cond.citations || []).map(ct =>
+            `<div class="quote">p.${ct.page}${ct.verified ? ' (verified)' : ''}: "${esc(ct.quote)}"</div>`
+          ).join("");
+          const reasons = (cond.review_reasons || []).join(", ");
+          rows.push(`<tr>
+            <td><strong class="mono">${esc(cond.condition_id)}</strong><br><span style="color:var(--muted)">p.${req.spec_page || '?'}</span></td>
+            <td>${esc(cond.text)}</td>
+            <td><span class="chip ${chipClass(cond.status)}">${esc(cond.status)}</span><br><small class="mono" style="color:var(--muted)">${(cond.confidence*100).toFixed(0)}% conf</small></td>
+            <td>${esc(cond.rationale)}${cites}${reasons ? `<div style="color:var(--amber);font-size:0.78rem;margin-top:5px;">Flags: ${esc(reasons)}</div>` : ''}</td>
+          </tr>`);
+        }
+      }
+      document.getElementById("compBody").innerHTML = rows.length ? rows.join("") : `<tr><td colspan="4" style="color:var(--muted)">No matching conditions.</td></tr>`;
+    }
+
+    function renderResult(mode, data) {
+      const card = document.getElementById("resultsCard");
+      card.classList.remove("hidden");
+      if (mode === "compliance") {
+        _lastCompliance = data;
+        const c = data.summary.condition_status_counts || {};
+        const cl = data.cost_latency || {};
+        card.innerHTML = `
+          <h3 style="margin-top:0;">Compliance Report <span class="mono" style="color:var(--muted);font-size:0.85rem;">(${esc(data.run_id)})</span></h3>
+          <div class="grid-4">
+            <div class="kpi"><div class="k">Complies</div><div class="v" style="color:var(--emerald)">${c.complies || 0}</div></div>
+            <div class="kpi"><div class="k">Deviates</div><div class="v" style="color:var(--rose)">${c.deviates || 0}</div></div>
+            <div class="kpi"><div class="k">Missing</div><div class="v" style="color:var(--muted)">${c.missing || 0}</div></div>
+            <div class="kpi"><div class="k">Human Review</div><div class="v" style="color:var(--amber)">${c.needs_human_review || 0}</div></div>
+          </div>
+          <p style="color:var(--muted);font-size:0.86rem;margin-top:14px;">Model: <strong>${esc((data.model_info||{}).primary_model || 'mock')}</strong> &bull; Calls: ${cl.llm_calls || 0} &bull; Wall: ${cl.wall_seconds || 0}s &bull; Verified citations: ${((data.summary.verified_citation_rate||0)*100).toFixed(0)}%</p>
+          <div class="filter-row">
+            <button class="f-btn active" onclick="filterComplianceRows('all', this)">All</button>
+            <button class="f-btn" onclick="filterComplianceRows('complies', this)">Complies</button>
+            <button class="f-btn" onclick="filterComplianceRows('deviates', this)">Deviates</button>
+            <button class="f-btn" onclick="filterComplianceRows('missing', this)">Missing</button>
+            <button class="f-btn" onclick="filterComplianceRows('needs_human_review', this)">Needs Human Review</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Condition</th><th>Status</th><th>Evidence &amp; Verified Quote</th></tr></thead>
+              <tbody id="compBody"></tbody>
+            </table>
+          </div>
+          <details><summary>Inspect Raw JSON</summary><pre>${esc(JSON.stringify(data, null, 2))}</pre></details>
+        `;
+        renderComplianceTable(data, "all");
+      } else {
+        const rec = data.recommendation || {};
+        const cl = data.cost_latency || {};
+        const ranked = (rec.ranked_bids || []).map(rb => {
+          const bid = (data.bids || []).find(b => b.bid_id === rb.bid_id) || {};
+          const sch = (data.schedule || []).find(s => s.bid_id === rb.bid_id) || {};
+          const blockers = (rb.blocking_issues || []).join("; ") || "None";
+          return `<tr>
+            <td class="mono">#${rb.rank} (${esc(rb.bid_id)})</td>
+            <td><strong>${esc(rb.vendor_name || bid.vendor_name || rb.bid_id)}</strong></td>
+            <td>USD ${(rb.base_price ?? bid.base_price ?? 0).toLocaleString()}</td>
+            <td><strong>USD ${(rb.adjusted_price ?? 0).toLocaleString()}</strong></td>
+            <td class="mono">${sch.float_days != null ? sch.float_days + 'd' : 'unknown'} (${esc(sch.risk || '?')})</td>
+            <td>${esc(blockers)}</td>
+          </tr>`;
+        }).join("");
+        const qs = (data.clarifications || []).slice(0, 12).map(q =>
+          `<li><strong>${esc(q.bid_id)} [${esc(q.priority)}]:</strong> ${esc(q.question)}</li>`
+        ).join("");
+        card.innerHTML = `
+          <h3 style="margin-top:0;">Leveling Decision: <span style="color:var(--cyan)">${esc(rec.decision)}</span></h3>
+          <p style="color:var(--muted)">${esc(rec.policy_rule_fired || '')}</p>
+          <p style="color:var(--muted);font-size:0.86rem;">Model: <strong>${esc((data.model_info||{}).primary_model || 'mock')}</strong> &bull; Calls: ${cl.llm_calls || 0} &bull; Wall: ${cl.wall_seconds || 0}s</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Rank</th><th>Vendor</th><th>Base</th><th>Adjusted</th><th>Float</th><th>Blockers</th></tr></thead>
+              <tbody>${ranked}</tbody>
+            </table>
+          </div>
+          ${qs ? `<h4 style="margin-bottom:6px;">Top Vendor Clarifications</h4><ul>${qs}</ul>` : ''}
+          <details><summary>Inspect Raw JSON</summary><pre>${esc(JSON.stringify(data, null, 2))}</pre></details>
+        `;
+      }
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    loadHealth();
+    loadBenchmarks();
+  </script>
+</body>
+</html>

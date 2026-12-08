@@ -41,6 +41,17 @@ python -m specproof.cli demo     # Quick demo (add --full for full 3-bid levelin
 - Run offline unit tests anytime with `python -m pytest -q`.
 - Run an offline mock demo with `LLM_PROVIDERS=mock python -m specproof.cli demo --quick`.
 
+### Live Web App (`examples/web_demo.py`)
+
+Run the browser UI (landing overview, held-out benchmark charts, PDF upload compliance & multi-bid leveling):
+
+```bash
+pip install -e ".[web]"
+python examples/web_demo.py --host 127.0.0.1 --port 8000
+```
+
+Then open `http://127.0.0.1:8000` (supports `.env` keys or offline **Mock** mode).
+
 ---
 
 ## Common Commands
