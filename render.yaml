@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: specproof
+    runtime: python
+    plan: free
+    buildCommand: pip install --no-cache-dir -r requirements-web.txt && pip install --no-deps -e .
+    startCommand: python examples/web_demo.py --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: SPECPROOF_DENSE
+        value: "0"
+      - key: LLM_PROVIDERS
+        value: nvidia,groq,gemini
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
