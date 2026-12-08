@@ -82,7 +82,7 @@ def _validate_provider(pin_provider: Optional[str]) -> Optional[str]:
     return None
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def index() -> HTMLResponse:
     """Serve the full SpecProof live website."""
     return HTMLResponse(HTML_PATH.read_text(encoding="utf-8"))
@@ -164,14 +164,20 @@ def create_compliance_job(
     use_sample: bool = Form(False),
     sample_spec: str = Form("demo_spec_mv_switchgear.pdf"),
     sample_supplier: str = Form("bid_northwind_synthetic.pdf"),
-    max_requirements: int = Form(5),
+    max_requirements: int = Form(3),
+    fast_mode: bool = Form(True),
     pin_provider: Optional[str] = Form(None),
     spec_file: Optional[UploadFile] = File(None),
     supplier_file: Optional[UploadFile] = File(None),
 ) -> dict[str, Any]:
     """Start a background compliance check on uploaded PDFs or built-in sample PDFs."""
     pinned = _validate_provider(pin_provider)
-    opts = ComplianceOptions(max_requirements=max(1, min(int(max_requirements), 60)))
+    opts = ComplianceOptions(
+        max_requirements=max(1, min(int(max_requirements), 60)),
+        concurrency=3 if fast_mode else 2,
+        enable_entailment_verifier=not fast_mode,
+        enable_self_consistency=not fast_mode,
+    )
 
     if use_sample:
         if sample_spec not in ALLOWED_SAMPLES or sample_supplier not in ALLOWED_SAMPLES:
@@ -213,7 +219,8 @@ def create_leveling_job(
     allowances_json: str = Form(
         '{"commissioning_startup": 25000, "delivery_freight": 8000, "offloading_setting": 6000}'
     ),
-    max_requirements: int = Form(8),
+    max_requirements: int = Form(3),
+    fast_mode: bool = Form(True),
     pin_provider: Optional[str] = Form(None),
     spec_file: Optional[UploadFile] = File(None),
     bid_files: Optional[list[UploadFile]] = File(None),
@@ -232,7 +239,12 @@ def create_leveling_job(
         approval_duration_days=int(approval_duration_days),
         allowances=allowances,
     )
-    opts = ComplianceOptions(max_requirements=max(1, min(int(max_requirements), 60)))
+    opts = ComplianceOptions(
+        max_requirements=max(1, min(int(max_requirements), 60)),
+        concurrency=3 if fast_mode else 2,
+        enable_entailment_verifier=not fast_mode,
+        enable_self_consistency=not fast_mode,
+    )
 
     if use_sample:
         synth = REPO_ROOT / "data" / "synthetic"

@@ -554,13 +554,19 @@
             </div>
           </div>
           <div>
-            <label>Max Requirements to Check</label>
-            <input type="number" id="compLimit" value="5" min="1" max="60" />
+            <label>Max Requirements &amp; Speed Mode</label>
+            <div style="display:flex; gap:8px;">
+              <input type="number" id="compLimit" value="2" min="1" max="60" style="width:92px;" />
+              <select id="compFast">
+                <option value="true" selected>Fast Web Demo (~30-50s)</option>
+                <option value="false">Full Strict Verify (~1-3m)</option>
+              </select>
+            </div>
           </div>
           <div>
             <label>LLM Provider</label>
             <select id="compProvider">
-              <option value="">Auto failover (.env keys)</option>
+              <option value="" selected>Auto failover (.env keys — Recommended)</option>
               <option value="nvidia">NVIDIA NIM</option>
               <option value="groq">Groq</option>
               <option value="gemini">Gemini</option>
@@ -626,17 +632,24 @@
             <input type="number" id="lvlApproval" value="30" min="0" max="365" />
           </div>
           <div>
-            <label>Max Requirements &amp; Provider</label>
+            <label>Max Requirements &amp; Speed Mode</label>
             <div style="display:flex; gap:8px;">
-              <input type="number" id="lvlLimit" value="8" min="1" max="60" style="width:92px;" />
-              <select id="lvlProvider">
-                <option value="">Auto failover (.env keys)</option>
-                <option value="nvidia">NVIDIA NIM</option>
-                <option value="groq">Groq</option>
-                <option value="gemini">Gemini</option>
-                <option value="mock">Mock (Instant Offline Preview)</option>
+              <input type="number" id="lvlLimit" value="2" min="1" max="60" style="width:92px;" />
+              <select id="lvlFast">
+                <option value="true" selected>Fast Web Demo (~60-90s)</option>
+                <option value="false">Full Strict Verify (~3-6m)</option>
               </select>
             </div>
+          </div>
+          <div>
+            <label>LLM Provider</label>
+            <select id="lvlProvider">
+              <option value="" selected>Auto failover (.env keys — Recommended)</option>
+              <option value="nvidia">NVIDIA NIM</option>
+              <option value="groq">Groq</option>
+              <option value="gemini">Gemini</option>
+              <option value="mock">Mock (Instant Offline Preview)</option>
+            </select>
           </div>
         </div>
         <div style="margin-top:14px;">
@@ -848,6 +861,16 @@
       document.getElementById("chartModal").classList.add("open");
     }
 
+    let _jobActive = false;
+
+    function setRunButtonsDisabled(disabled) {
+      _jobActive = disabled;
+      document.querySelectorAll('#tab-compliance button, #tab-leveling button').forEach(b => {
+        b.disabled = disabled;
+        b.style.opacity = disabled ? '0.55' : '';
+      });
+    }
+
     async function pollJob(jobId, prefix, mode) {
       const errBox = document.getElementById(prefix + "Error");
       const progBox = document.getElementById(prefix + "Progress");
@@ -855,31 +878,42 @@
       const pctEl = document.getElementById(prefix + "Pct");
       const barEl = document.getElementById(prefix + "Bar");
       progBox.style.display = "block";
+      setRunButtonsDisabled(true);
 
-      while (true) {
-        const r = await fetch(`/api/jobs/${jobId}`);
-        const st = await r.json();
-        const calls = st.provider_calls ? st.provider_calls.total : 0;
-        stageEl.textContent = `${st.stage} (${st.elapsed_seconds}s, ${calls} LLM calls)`;
-        pctEl.textContent = `${st.percent}%`;
-        barEl.style.width = `${st.percent}%`;
+      try {
+        while (true) {
+          const r = await fetch(`/api/jobs/${jobId}`);
+          if (!r.ok) {
+            const errData = await r.json().catch(() => ({}));
+            throw new Error(errData.detail || `Server returned ${r.status} while polling job (Render may have restarted).`);
+          }
+          const st = await r.json();
+          const calls = st.provider_calls ? st.provider_calls.total : 0;
+          stageEl.textContent = `${st.stage} (${st.elapsed_seconds}s, ${calls} LLM calls)`;
+          pctEl.textContent = `${st.percent}%`;
+          barEl.style.width = `${st.percent}%`;
 
-        if (st.status === "completed") {
-          const res = await fetch(`/api/jobs/${jobId}/result`);
-          const report = await res.json();
-          renderResult(mode, report);
-          return;
+          if (st.status === "completed") {
+            const res = await fetch(`/api/jobs/${jobId}/result`);
+            const report = await res.json();
+            renderResult(mode, report);
+            return;
+          }
+          if (st.status === "failed") {
+            throw new Error(st.error || "Job failed.");
+          }
+          await new Promise(ok => setTimeout(ok, 1000));
         }
-        if (st.status === "failed") {
-          errBox.textContent = st.error || "Job failed.";
-          errBox.style.display = "block";
-          return;
-        }
-        await new Promise(ok => setTimeout(ok, 1000));
+      } catch (err) {
+        errBox.textContent = err.message || "Job failed.";
+        errBox.style.display = "block";
+      } finally {
+        setRunButtonsDisabled(false);
       }
     }
 
     async function runCompliance(forceSample) {
+      if (_jobActive) return;
       const errBox = document.getElementById("compError");
       errBox.style.display = "none";
       const useSample = forceSample === true || document.getElementById("compAttachSample").checked;
@@ -889,6 +923,7 @@
       fd.append("sample_spec", preset[0]);
       fd.append("sample_supplier", preset[1]);
       fd.append("max_requirements", document.getElementById("compLimit").value);
+      fd.append("fast_mode", document.getElementById("compFast").value);
       fd.append("pin_provider", document.getElementById("compProvider").value);
       if (!useSample) {
         const sf = document.getElementById("compSpec").files[0];
@@ -907,6 +942,7 @@
     }
 
     async function runLeveling(forceSample) {
+      if (_jobActive) return;
       const errBox = document.getElementById("lvlError");
       errBox.style.display = "none";
       const useSample = forceSample === true || document.getElementById("lvlAttachSample").checked;
@@ -917,6 +953,7 @@
       fd.append("approval_duration_days", document.getElementById("lvlApproval").value);
       fd.append("allowances_json", document.getElementById("lvlAllowances").value);
       fd.append("max_requirements", document.getElementById("lvlLimit").value);
+      fd.append("fast_mode", document.getElementById("lvlFast").value);
       fd.append("pin_provider", document.getElementById("lvlProvider").value);
       if (!useSample) {
         const sf = document.getElementById("lvlSpec").files[0];
